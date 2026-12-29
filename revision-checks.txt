@@ -1,0 +1,23 @@
+Python 3.12.10, NetworkX 3.6.1, SymPy 1.14.0
+n=2: 1 graphs, {'full': 1}
+n=3: 1 graphs, {'full': 1}
+n=4: 3 graphs, {'full': 2, 'K4': 1}
+n=5: 10 graphs, {'full': 5, 'K4': 5}
+n=6: 56 graphs, {'full': 13, 'boundary': 2, 'K4': 41}
+n=7: 468 graphs, {'full': 42, 'indefinite': 6, 'boundary': 3, 'K4': 417}
+Graph atlas: 539 graphs, {'full': 64, 'K4': 464, 'boundary': 5, 'indefinite': 6}
+Six additional path lists, including parallel edges, passed.
+r=1, s=1, variables=2, dimension=1, multiplier degree=0
+r=2, s=1, variables=3, dimension=2, multiplier degree=0
+r=2, s=2, variables=3, dimension=3, multiplier degree=1
+r=3, s=1, variables=4, dimension=3, multiplier degree=0
+r=3, s=2, variables=4, dimension=5, multiplier degree=2
+r=3, s=3, variables=4, dimension=6, multiplier degree=3
+r=4, s=1, variables=5, dimension=4, multiplier degree=0
+r=4, s=2, variables=5, dimension=7, multiplier degree=3
+  Homogeneous polynomial identity verified on 1820 simplex nodes.
+r=4, s=3, variables=5, dimension=9, multiplier degree=5
+  Homogeneous polynomial identity verified on 2380 simplex nodes.
+r=4, s=4, variables=5, dimension=10, multiplier degree=6
+r=3, s=2, variables=6, dimension=5, multiplier degree=2
+All checks passed.
