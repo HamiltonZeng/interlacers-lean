@@ -368,7 +368,11 @@ Apart from the cut isolating $v$, each bond restricts to a bond on the old graph
 \]
 which vanishes in these cases. The singleton value is two, and so is its complement by the row sums.
 
-To justify necessity even when $D$ is indefinite, omit one vertex row and column. The resulting matrix $D_0/2$ satisfies the linear coefficient equations of Proposition~\ref{prop:cut}. They have at most one symmetric solution. Indeed the difference of two solutions gives $\tr(C\adj X)=0$ by the same minor expansion, extended by linearity from positive semidefinite matrices. The cycle matroid is connected, so the map is injective by Theorem~\ref{thm:weights}, writing $C$ as a difference of positive semidefinite matrices. This applies after any required basis normalization. The zero row sums determine the omitted row and column, and give $\rank D=\rank D_0$ and equivalence of positive semidefiniteness. Proposition~\ref{prop:cut} now proves both claims.
+Here is a direct uniqueness argument which also works for indefinite forms. Write $Q(x)=x^TDx$. Among quadratic forms invariant under addition of constants, the bond values determine $Q$ uniquely. This holds on two vertices and survives parallel duplication. On subdivision, let $F(x,t)$ be a candidate, with $t$ the new coordinate. Both $F(x,x_a)$ and $F(x,x_b)$ have all the old bond values, since either endpoint gives a valid lift of every old shore. By induction both equal $Q(x)$. The singleton bond gives the coefficient of $t^2$, so
+\[
+ F(x,t)=Q(x)+2(t-x_a)(t-x_b).
+\]
+Indeed for $x_a\ne x_b$ the two evaluations determine the remaining affine part in $t$, and the identity extends to all $x$. This proves uniqueness. A solution in Proposition~\ref{prop:cut} gives such a form by doubling its Gram matrix. Conversely, factoring $D/2$ when positive semidefinite gives vectors summing to zero by the row sums. The rank assertion follows from that proposition.
 \end{proof}
 
 \begin{theorem}\label{thm:all-binary}
@@ -417,7 +421,7 @@ Restrict the trace-zero quadratic form of Saunderson \cite[Theorem 1]{Sau} to th
 \[
  \tr\!\bigl(H\diag(X,w)H\bigr)=\tr(SXS)+w(\tr S)^2.
 \]
-This is exactly the order-$\binom{r+1}{2}$ construction below when $V=I_r$. In general $h/p$ also has a resolvent interpretation, related to positive-kernel realizations of rational Pick functions \cite{Bes}. We fix the allowed coefficients and multiplier in \eqref{eq:mult} throughout.
+This is exactly the order-$\binom{r+1}{2}$ construction below when $V=I_r$. In general $h/p$ also has a resolvent interpretation, related to positive-kernel realizations of rational Pick functions \cite{Bes}. Bessmertnyi \cite[Theorem 9.1]{BesLong} studies positive long-resolvent representations. Knese \cite[Theorems 2.9--2.11]{Kn} relates the number of squares to block sizes in a unitary realization on the polydisk. Here the different $A_e$ act on one real space and their ranges may overlap. We minimize the dimension of that common space under \eqref{eq:mult}.
 
 \begin{theorem}\label{thm:size}
 The least possible order in \eqref{eq:mult} is
@@ -446,7 +450,11 @@ Consequently $p\det(C+wvv^T)=P\det C$. The polynomial $p$ is irreducible. Indeed
 
 \emph{Polynomial vectors.} In any representation \eqref{eq:mult} put $N=\sum_e z_e A_e$. Its determinant $qp$ is nonzero, so $N(\one)$ is positive definite, since its kernel would be a common kernel of all $A_e$. Normalize $N(\one)=I_d$ by congruence. The degree in $w$ of $\det(I_d+wD)$ is $\rank D$, hence $D=bb^T$ with $b\ne0$. The determinant lemma gives $b^TN^{-1}b=h/p$.
 
-We claim that $a(z)=p(z)N(z)^{-1}b$ is polynomial. Fix real $z$ and replace it by $z+t\one$. Spectral resolution gives a sum of simple fractions for $(N(z)+tI_d)^{-1}b$, with numerators the orthogonal projections of $b$ onto the distinct eigenspaces. Each nonzero projection yields a strictly positive residue in $b^T(N(z)+tI_d)^{-1}b$, namely its squared norm. Thus every pole of the vector occurs in the scalar function and is cancelled by $p(z+t\one)$. Divide $p(z+t\one)\adj N(z+t\one)b$ componentwise by $\det N(z+t\one)$, monic in $t$. The remainder vanishes for every real $z$, so the division is exact over $\R[z]$. Evaluate the quotient at $t=0$ to prove the claim.
+On the positive orthant set $a=pN^{-1}b$. Then $Na=pb$ and $b^Ta=h$. We give a five-point argument showing that $a$ is multiaffine. Fix every variable but one, denoted by $t$. Both $p$ and $h$ are affine in $t$ by the rank-one form of the old coefficients. Let $y(t)$ be the affine vector interpolating $a$ at $2$ and $4$. The polynomial
+\[
+ E(t)=y^TNy-2p\,b^Ty+ph=(y-a)^TN(y-a)
+\]
+has degree at most three by the first expression and is nonnegative for $t>0$ by the second. Its fourth difference vanishes. Since $E(2)=E(4)=0$, this gives $E(1)+6E(3)+E(5)=0$. Thus $a(3)=y(3)$ by positive definiteness. The quadratic vector $Ny-pb$ now has three distinct zeros, hence vanishes identically. Consequently $a=y$ for all $t>0$. Interpolation in each coordinate on the grid $\{2,4\}^{|E_{\rm old}|}$ gives a single multiaffine polynomial vector agreeing with $a$ on the positive orthant, where $E_{\rm old}$ denotes the set of old indices.
 
 \emph{Lower bound and equality.} Define $Y(z)=\adj(X(z))V\in\mathcal W$. Differentiation of the scalar identity gives, for each $e$,
 \[
@@ -493,6 +501,30 @@ For $N$ as above, $\deg_F\det N$ equals the rank of $\sum_{e\in F}A_e$. The comm
 
 For a connected graph as in Theorem~\ref{thm:theta} with HPP, put $r=|V(G)|-1$. The minimum orders are $\binom{r+1}{2}$ in the strict case and $\binom{r+1}{2}-1$ at equality, by the two possible ranks in that theorem. The restriction that $q$ be independent of $w$ is used to force the new coefficient to have rank one.
 
+\subsection*{A lower bound on one affine slice}
+
+The order bound already follows on a single slice. This gives a second proof that avoids the passage from fixed to varying coefficients in Theorem~\ref{thm:weights}.
+
+\begin{proposition}\label{prop:slice}
+Let $A$ be real symmetric of order $r\ge1$ with connected support. Put $M=\diag z-A$, $p_0=\det M$ and $h_0=\tr(B\adj M)$ with $B\succeq0$ of rank $s$. Suppose $N=N_0+\sum_i z_i W_i$ is positive definite for $z>0$, $W_i,D\succeq0$, and
+\[
+  \det(N+wD)=q(z)(p_0+w h_0)
+  \quad(z>0,\ w\in\R).
+\]
+If $N(z_0)=I$ and $q(z_0)h_0(z_0)>0$ at one positive point, then the order of $N$ is at least $rs-\binom{s}{2}$. Here $q$ may be an arbitrary real function on the positive orthant.
+\end{proposition}
+\begin{proof}
+As above $D=bb^T$, and the five-point argument gives the polynomial vector $a=p_0N^{-1}b$. For $W_i=L_i^TL_i$, the mixed identity gives $\|L_i a\|^2=v_i^TBv_i$, with $v_i=\adj(M)e_i$. This polynomial identity extends from the positive orthant. Theorem~\ref{thm:sos} gives $L_i a=R_i v_i$ with $R_i^TR_i=B$. Hence the linear map taking $u$ to the matrix with columns $R_i^TL_i u$ sends $a(z)$ to $B\adj M(z)$.
+
+The adjugates at positive points span $\Sym_r$. Indeed, an annihilating functional vanishes on all real evaluations by polynomial continuation. For $M'=M+e_ie_i^T$ the identity
+\[
+ \det(M')\adj M-\det(M)\adj M'=v_iv_i^T
+\]
+follows by the rank-one inverse formula and continuity. On the kernel chart of Section~2 the vectors $v_i$ are nonzero multiples of generic $x$, so the functional annihilates every $xx^T$. The image of the linear map therefore contains $B\Sym_r$, of dimension $rs-\binom{s}{2}$ by the same kernel count as before.
+\end{proof}
+
+To recover the order bound in Theorem~\ref{thm:size}, normalize a basis of $U$ to the identity and fix the nonbasis variables at generic positive values. The off-diagonal support is then connected. The matrix $M$ is positive definite for positive basis variables and $h_0/p_0>0$. Normalize the competing pencil by congruence at one such point and absorb the positive constant into $q$. The proposition applies.
+
 \clearpage
 \section*{Formal verification and scope}
 The accompanying Lean project formalizes the length and summand assertions of Theorem~\ref{thm:sos} for arbitrary dimension. It uses $T(x)=\prod_j x_j$ and the polynomial
@@ -503,9 +535,11 @@ On the kernel locus $W_i=T x_i k$, so $T v_i(\beta(x))=W_i(x)x$. The formal vers
 
 The declaration \texttt{SAC.theorem\_3\_1} takes real symmetric $A$ with connected support, an index $i$, and positive semidefinite $B$. Each square root is a polynomial in $t$ with coefficients in $\R[z]$. The proof differentiates formally in $t$ and in a shift of $z_i$, eliminates any $t$ dependence of the summands, and proves their identities in the polynomial ring. The declaration \texttt{SAC.rayleigh\_sos\_length} expresses the minimum using \texttt{IsLeast}. The coefficient identity \texttt{SAC.gram\_coefficients} computes the monomial Gram entries from a factorization. Passing from an abstract positive semidefinite Gram matrix to a sum of squares uses the ordinary Gram factorization.
 
-The interlacer, matroid and minimum-order results are paper proofs. The original exact checks cover 130 multisets of path lengths and basis exchange for Example~\ref{ex:sz}. The supplementary script \texttt{verify\_revision.py} independently solves the unit-bond equations on the 539 biconnected simple graphs on two through seven vertices in the NetworkX graph atlas. Of these, 464 have a $K_4$ minor and inconsistent equations. Of the remaining 75, six give an indefinite matrix and 69 give a positive semidefinite matrix. The script also checks the determinant identity, the subset ranks of Corollary~\ref{cor:local}, and the dimension of the span in Theorem~\ref{thm:size} on eleven configurations with $r\le4$. For its two largest determinants it uses exact interpolation on an integer simplex.
+The original exact checks cover 130 multisets of path lengths and basis exchange for Example~\ref{ex:sz}. The supplementary script \texttt{verify\_revision.py} independently solves the unit-bond equations on the 539 biconnected simple graphs on two through seven vertices in the NetworkX graph atlas. Of these, 464 have a $K_4$ minor and inconsistent equations. Of the remaining 75, six give an indefinite matrix and 69 give a positive semidefinite matrix. The script also checks the determinant identity, the subset ranks of Corollary~\ref{cor:local}, and the dimension of the span in Theorem~\ref{thm:size} on eleven configurations with $r\le4$. For its two largest determinants it uses exact interpolation on an integer simplex.
 
-The additional Lean files in \texttt{lean/Revision} verify the subdivision identity, its row sums and cut-value recursion under the stated shore conditions, and the four-vertex obstruction in scalar form. For Theorem~\ref{thm:size} they derive the embedding and equality case from polarized identities on spanning generators with nondegenerate total forms, and evaluate the dimension given the source and kernel dimensions. The graph and matroid reductions, pole cancellation for the competing pencil, rigidity across slices and the span calculation still rely on the proofs here.
+In \texttt{lean/Revision}, \texttt{Network.matrix\_criterion} (in namespace \texttt{Revision}) proves equivalence of positive semidefiniteness of the recursively constructed matrix and feasibility of the zero-sum Gram equations on all bonds. It assumes the edge being subdivided is a nonbridge. The identification with the deletion counts in \eqref{eq:delete-pair}, the stability criterion and the reduction from binary matroids are paper arguments.
+
+The declaration \texttt{Revision.determinant\_lower} proves Proposition~\ref{prop:slice} from its determinant identity, with the coordinate slopes encoded by finite differences. Its proof includes the rank-one reduction, five-point argument, fixed-slice rigidity, adjugate span and dimension bound. The separate \texttt{Revision.gram\_embedding} proves the embedding from polarized identities on spanning generators. Passing to the slice, constructing the polynomial multiplier and deriving the global polarized identities in Theorem~\ref{thm:size} still require the paper proofs.
 
 \paragraph{Provenance.}
 This revision builds on the \href{https://github.com/HamiltonZeng/interlacers-lean/tree/222899544c39b99146299e5757aa31f91aaff5b0}{original manuscript and Lean project} (commit \texttt{2228995}). Generative AI tools contributed mathematical arguments, drafting, code, and Lean formalization in that project. OpenAI Codex assisted with the independent derivation, the extension of the rigidity argument to varying coefficients, the binary free-extension test, the minimum-order result, the additional exact computations and the supplementary Lean proofs. The new arguments await independent human review.
@@ -542,7 +576,7 @@ Trans. Amer. Math. Soc. \textbf{154} (1971), 1--22.
 \href{https://arxiv.org/abs/2008.13452}{arXiv:2008.13452}, Theorem 5.5.
 \bibitem{Sra} S. Sra.
 \emph{The generalized Lax conjecture holds for mixed determinants}.
-\href{https://hexagonmath.org/pdf/2611.00117v1}{Hexagon 2611.00117v1}, Lemma 4.1.
+\href{https://arxiv.org/abs/2611.40757}{arXiv:2611.40757}, Lemma 4.1.
 \bibitem{KSe} M. Kummer and B. Sert.
 \emph{Matroids on eight elements with the half-plane property and related concepts}.
 \href{https://arxiv.org/abs/2111.09610}{arXiv:2111.09610}.
@@ -552,5 +586,11 @@ Trans. Amer. Math. Soc. \textbf{154} (1971), 1--22.
 \bibitem{Bes} M. F. Bessmertnyi.
 \emph{Rational matrix-valued Pick functions of several variables}.
 \href{https://arxiv.org/abs/2111.14216}{arXiv:2111.14216}.
+\bibitem{BesLong} M. F. Bessmertnyi.
+\emph{Representation of rational positive real functions of several variables by means of positive long resolvent}.
+\href{https://arxiv.org/abs/2103.02541}{arXiv:2103.02541}, Theorem 9.1.
+\bibitem{Kn} G. Knese.
+\emph{Rational inner functions in the Schur-Agler class of the polydisk}.
+\href{https://arxiv.org/abs/1005.5409}{arXiv:1005.5409}, Theorems 2.9--2.11.
 \end{thebibliography}
 \end{document}

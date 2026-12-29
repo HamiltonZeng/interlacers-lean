@@ -18,9 +18,21 @@
 检索词包括 definite determinantal multiplier、compression by boundary kernels、first derivative relaxation of the PSD cone、minimal positive pencil realization、Bessmertnyi long resolvent、Agler decomposition、Gram uniqueness 和 rank-one update。
 
 - [Saunderson，定理 1](https://arxiv.org/pdf/1707.09150) 在无迹实对称矩阵空间上使用二次型 tr(HXH)。当提升矩阵可正规化为单位阵时，对 diag(X,w) 取 H=diag(S,−tr S)，立刻得到 tr(SXS)+w(tr S)²。这给出满秩情形已有构造的来源。将其行列式写成所需乘积还用到稿件中的行列式引理与不可约性。
-- [Kummer，定理 5.5](https://arxiv.org/pdf/2008.13452) 及 [Sra，引理 4.1](https://hexagonmath.org/pdf/2611.00117v1) 使用系数张成空间或边界核对矩阵束作压缩。压缩技术本身已有先例。
+- [Kummer，定理 5.5](https://arxiv.org/pdf/2008.13452) 及 [Sra，引理 4.1](https://arxiv.org/pdf/2611.40757) 使用系数张成空间或边界核对矩阵束作压缩。压缩技术本身已有先例。
 - [Bessmertnyi](https://arxiv.org/abs/2111.14216) 提供多元 Pick 函数的预解式与正核背景。此处具体使用 h/p 与常向量 b 的标量表示，变量交换，系数实对称且半正定。
 
 本轮没有定位到同时给出一般秩下精确最小阶数、任意容许表示中存在统一正交压缩、等号时合同唯一性的旧文。最值得继续检索的是在其他术语下给出相同下界的实现理论文献。推论 6.3 将单变量下界推广到所有子集。若子集的列空间维数为 t，与 V 的列空间交维数为 j，则对应系数和的秩至少为 ts−j(j−1)/2。该计算来自对称双线性型在两个子空间上的限制。论文将它作为统一压缩的推论，逐变量界和纯幂乘子的最小指数随之得到。
 
 适用范围必须保留。行支撑连通，提升秩为正，线性束齐次，乘子只依赖旧变量，且所有系数实对称半正定。扩大到含新增变量的乘子后，新增矩阵可以有更高秩，证明中从标量留数到多项式向量的步骤需要重做。结果只比较规定形式的多项式恒等表示，不能直接套到只要求定义相同凸锥的任意线性矩阵不等式上。
+
+## 第二轮核对
+
+本轮补查 arXiv 正文、公开网页和 OpenAI 数学预印本目录。除前述关键词外，检索了 equal length circuits、independent sets of corank one、minimal positive long resolvent、Agler decomposition、transfer function realization、multiaffine Wronskian 以及 compression by a boundary kernel。以下按最接近的结论记录差异。
+
+- [Kummer、Sert 第 1 节](https://arxiv.org/pdf/2111.09610)明确把 M(K₄) 的自由扩张列入已知小规模禁子式。本文的主张限于对任意二元输入的充要判据。新增唯一性证明把新顶点分别并回两个端点，直接确定所有割约束下的二次型。
+- [Burton、Vinzant、Youm](https://arxiv.org/pdf/1411.2038)验证一个十元素 Vámos 扩张的半平面性质。其研究对象与二元拟阵任意秩自由扩张不同。
+- [Knese 定理 2.9–2.11](https://arxiv.org/pdf/1005.5409)把多圆盘 Schur–Agler 有理内函数的平方和项数与酉实现的分块维数联系起来。本文的多个半正定系数作用在同一个实空间，各系数像空间可以相交。将各块维数相加推不出本文的最小阶数。
+- [Bessmertnyi 定理 9.1](https://arxiv.org/pdf/2103.02541)讨论正长预解式的存在性。本文从已有表示反推任意竞争矩阵束的维数，且限制新增参数的系数与乘子的形式。没有使用该预印本的存在性结论。
+- [Sra 引理 4.1 及第 3 页](https://arxiv.org/pdf/2611.40757)压缩已知表示以保持同一个锥，且区分固定矩阵束的压缩下界与其他构造可达到的阶数。本文在指定的多项式恒等式类别中比较所有表示。命题 6.4 进一步允许所有旧变量均为正时的任意旧变量函数为乘子，仍要求归一化点、新变量斜率为正和矩阵束的正定性。
+
+截至本轮，仍未找到覆盖定理 5.5、定理 6.1 或命题 6.4 全部假设与结论的原文。检索不构成首创证明。优先复核对偶图的等长圈二次型、交换变量下的最小对称实现和矩阵值正核唯一性。后续如发现等价陈述，应逐条给出变换及其对 PSD、维数、变量和乘子条件的影响。

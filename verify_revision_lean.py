@@ -1,6 +1,8 @@
 """Run from the repository root after the locked Lean dependencies have been fetched."""
 from pathlib import Path
 import hashlib
+import os
+import tempfile
 import re
 import subprocess
 import sys
@@ -9,19 +11,35 @@ ROOT = Path(__file__).resolve().parent / "lean"
 CASES = {
     "Bond": ["Bond.endpoints", "Bond.unit_bond", "Bond.rows", "Bond.k4"],
     "Subdivision": ["Revision.row_sums", "Revision.form_update", "Revision.unchanged"],
+    "Network": ["Revision.Network.canonical", "Revision.Network.unique", "Revision.Network.psd_test"],
+    "Shore": ["Revision.Network.split_bonds", "Revision.Network.graph_psd"],
+    "MatrixCriterion": ["Revision.Network.matrix_criterion"],
+    "FivePoint": ["Revision.affine_solution", "Revision.polynomial_solution", "Revision.mixed_energy"],
+    "Slice": ["Revision.diagonal_data", "Revision.slice_kernel"],
+    "Span": ["Revision.rank_one_mem"],
+    "Size": ["Revision.projected_lower", "Revision.matrix_lower"],
+    "Lower": ["Revision.realization_lower"],
+    "Determinant": ["Revision.rank_one_slope", "Revision.scalar_from_det", "Revision.determinant_lower"],
     "Gram": ["Revision.gram_embedding", "Revision.dimension_count"],
 }
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
-def check():
+def check(build):
+    modules = {p.stem for p in (ROOT / "Revision").glob("*.lean")}
+    if modules != set(CASES):
+        sys.exit("Update the verification targets for the Revision directory.")
+    (build / "Revision").mkdir()
+    env = os.environ.copy()
+    env["LEAN_PATH"] = str(build) + os.pathsep + env["LEAN_PATH"]
     print(subprocess.check_output(["lean", "--version"], cwd=ROOT, encoding="utf8").strip())
     for module, names in CASES.items():
         path = Path("Revision") / (module + ".lean")
         source = (ROOT / path).read_text(encoding="utf8")
         if re.search(r"\b(?:sorry|admit|axiom|sorryAx|native_decide|unsafe)\b", source):
             sys.exit(f"Review proof source: {path}")
-        result = subprocess.run(["lake", "env", "lean", str(path)], cwd=ROOT,
+        result = subprocess.run(["lean", "-o", str(build / path.with_suffix(".olean")), str(path)],
+                                cwd=ROOT, env=env,
                                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT, encoding="utf8")
         print(path.as_posix(), hashlib.sha256(source.encode()).hexdigest(), flush=True)
         print(result.stdout.strip(), flush=True)
@@ -30,8 +48,20 @@ def check():
             reports = re.findall(re.escape(f"'{name}' depends on axioms: ") + r"\[([^\]]*)\]", result.stdout)
             if not reports or any(set(item.split(", ")) - ALLOWED for item in reports):
                 sys.exit(f"Missing or unexpected axiom report for {name}")
-    print("Passed 3 Lean files and 9 selected axiom reports. Scope is limited to the stated lemmas.")
+    replay = subprocess.run(["leanchecker", "-v", "Revision"], cwd=ROOT, env=env,
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, encoding="utf8")
+    print(replay.stdout.strip(), flush=True)
+    replay.check_returncode()
+    seen = set(re.findall(r"(?m)^replaying ([\w.]+)", replay.stdout))
+    if seen != {"Revision." + m for m in CASES}:
+        sys.exit("Kernel replay missed one or more Revision modules.")
+    print(f"Passed {len(CASES)} Lean files and {sum(map(len, CASES.values()))} selected axiom reports.")
 
 
 if __name__ == "__main__":
-    check()
+    if sys.argv[1:] == ["--inside-lake"]:
+        with tempfile.TemporaryDirectory(prefix="revision-lean-") as folder:
+            check(Path(folder))
+    else:
+        subprocess.run(["lake", "env", sys.executable, "-X", "utf8", str(Path(__file__).resolve()),
+                        "--inside-lake"], cwd=ROOT, check=True)
