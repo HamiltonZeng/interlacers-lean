@@ -1,0 +1,3 @@
+Exact Fourier Gram averages verified for 2 <= k <= 32.
+K(2,3): 2 phase terms, 4 sign terms and unique sign-type masses checked.
+Disconnected signed example with ranks (3,2): 3 real and 2 complex terms checked.

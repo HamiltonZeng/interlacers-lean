@@ -1,0 +1,348 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.06in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Interlacers and one-element extensions},pdfauthor={Research draft}}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vv}{\mathbf v}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\supp}{\operatorname{supp}}
+\pagestyle{myheadings}
+\markright{\small\itshape Interlacers and one-element extensions\hfill Research draft\qquad}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries Interlacers and one-element extensions\par}
+\vspace{5pt}
+{\large of real determinantal polynomials\par}
+\vspace{9pt}
+{\small Research draft for independent review \quad $\cdot$ \quad 28 December 2026}
+\end{center}
+
+\begin{abstract}
+We determine the full cone of interlacers of the determinant on every real symmetric matrix space containing the diagonal. It is a product of positive semidefinite cones indexed by the connected support blocks. For a connected block, each Rayleigh difference involving the added variable has a unique positive semidefinite Gram matrix and its length equals the rank of the lift. As a consequence, if deleting or contracting one element of a matroid gives a binary matroid, the weak half-plane property is equivalent to representability over the rationals. For the unweighted problem we give a cut criterion on graphs. In particular, the free extension of the cycle matroid of a graph consisting of $k$ internally disjoint paths of lengths $\ell_j$ between two vertices has the half-plane property exactly when $\sum_j 1/\ell_j\ge k-2$.
+\end{abstract}
+
+\section{The lifting question}
+Let $n\ge 1$. Write $\Sym_n$ for the real symmetric matrices. Let $L\subseteq\Sym_n$ be a linear subspace containing all diagonal matrices. Its support graph has vertex set $[n]$ and an edge $ij$ if some $X\in L$ has $X_{ij}\ne0$, with $i\ne j$. Put $p_L(X)=\det X$ on $L$.
+
+An \emph{oriented interlacer} of $p_L$ is the zero form or a homogeneous real polynomial $h$ of degree $n-1$ on $L$ with $h(I)>0$ for which the roots of $h(X+sI)$ weakly interlace those of $p_L(X+sI)$ for every $X\in L$. Roots are counted with multiplicities. The orientation fixes the otherwise arbitrary sign.
+
+\begin{theorem}\label{thm:lift}
+The cone of oriented interlacers of $p_L$ is
+\[
+  \big\{X\longmapsto \tr(B\adj X):\ B\succeq0,\ B_{ij}=0
+   \text{ across distinct support components}\big\}.
+\]
+Each interlacer has exactly one such $B$. Thus the cone is linearly isomorphic to a product of positive semidefinite cones, one of order $|C|$ for each component $C$.
+\end{theorem}
+
+Kummer, Plaumann and Vinzant \cite[Proposition 4.1 and Examples 6.1--6.2]{KPV} prove the forward construction for definite pencils and compute the two extremes, the diagonal and full symmetric spaces. The question here is whether restriction to an intermediate space creates additional interlacers. Theorem~\ref{thm:lift} rules this out even when distinct off-diagonal entries satisfy linear relations. For example, the space $\{\diag z-sA\}$ already has the entire cone $\Sym_n^+$ as interlacers when $A$ has connected support. The representation follows also after a congruence whenever the space contains $u_i u_i^T$ for a basis $(u_i)$, using the positive direction $\sum_i u_i u_i^T$.
+
+The distinction between weights and supports is important. The determinant construction of Choe, Oxley, Sokal and Wagner \cite[Theorem 8.1]{COSW} supplies stable weights from a complex representation. Br\"and\'en and Gonz\'alez D'Le\'on \cite[Theorem 1.4]{BG} characterize binary matroids with stable weights. We allow the whole matroid to be nonbinary. Theorem~\ref{thm:binary} gives a converse to the determinant construction at the level of supports whenever one deletion or contraction is binary. The argument first recovers a positive semidefinite matrix for the weights, then replaces its range by a single generic rational vector while preserving the support. Section~\ref{sec:cuts} treats equal weights. For examples of the subtleties of free extension see \cite[Examples 4.2 and 11.4]{COSW}.
+
+\section{The fixed off-diagonal problem}
+Here and below a generic real point lies outside a proper real algebraic subset. Fix $A\in\Sym_n$, write $M(z)=\diag z-A$ and $p(z)=\det M(z)$, and set $\HH=\{s\in\mathbb C:\operatorname{Im}s>0\}$. A real polynomial is \emph{real stable} if it is nonzero whenever all its arguments belong to $\HH$.
+
+\begin{theorem}\label{thm:fixed}
+Let $q\in\R[z]$ have total degree at most $n-1$. The following are equivalent.
+\begin{enumerate}
+\item For every $b\in\R^n$, the rational function
+$q(b+s\one)/p(b+s\one)$ has only simple poles with nonnegative residues after cancellation.
+\item There is a positive semidefinite $B$, block diagonal on the support components of $A$, such that $q=\tr(B\adj M)$.
+\item $F(t,z)=t p(z)-q(z)$ is real stable.
+\end{enumerate}
+The matrix in (2) is unique. No individual degree bound on $q$ is needed.
+\end{theorem}
+
+For (2) $\Rightarrow$ (3), the imaginary part of $M$ is positive definite on $\HH^n$, so $M$ is invertible and
+$\operatorname{Im} M^{-1}=-M^{-*}(\operatorname{Im}M)M^{-1}\prec0$.
+Hence $q/p=\tr(BM^{-1})$ has nonpositive imaginary part and cannot equal $t\in\HH$. For (3) $\Rightarrow$ (1), restrict that same inequality for $q/p$ to $z=b+s\one$. The denominator has only real roots. Near a real pole, a leading term $c(s-s_0)^{-d}$ with real $c\ne0$ has imaginary parts of both signs in the upper half-plane if $d\ge2$. For $d=1$ the sign requires $c>0$.
+
+We prove the converse using two facts about kernel vectors. Throughout the connected case, $x$ has no zero coordinate and
+\[
+ b_i(x)=(Ax)_i/x_i,\qquad K(x)=M(b(x)),\qquad K(x)x=0.
+\]
+
+\begin{lemma}\label{lem:dense}
+Suppose the support of $A$ is connected. Generically $\adj K(x)=k(x)xx^T$ with $k$ a nonzero rational function. If a polynomial $g$ of degree $<n$ vanishes at $b(x)$ for generic real $x$, then $g=0$.
+\end{lemma}
+\begin{proof}
+The polynomial $p$ is irreducible. In a nontrivial factorization, multiaffinity forces the two factors to use disjoint sets of variables. Scale their leading monomials to have coefficient one. Comparing the coefficients missing $i$, missing $j$, and missing both, for $i,j$ on opposite sides, yields $A_{ii}A_{jj}-A_{ij}^2=A_{ii}A_{jj}$. This contradicts connectivity.
+
+Here are details ensuring enough real points. Write $p=z_n d+e$ with $d\ne0$. Over the rational function field in the first $n-1$ variables put $z_n=-e/d$. None of the principal cofactors $\partial_i p$ vanish identically there, since otherwise irreducibility and polynomial division would give $p\mid\partial_i p$. Thus for a real open set of the first $n-1$ coordinates the resulting matrix has corank one and every principal cofactor is nonzero. Its kernel is spanned by a vector $x$ with every entry nonzero, and then $z=b(x)$. This proves the generic rank claim, with
+\[
+ k(x)=\det K(x)_{\widehat i,\widehat i}/x_i^2
+ \qquad(1\le i\le n),
+\]
+where a hat denotes deletion. A rational identity $g(b(x))=0$ holds at all full-support $x$ by clearing the coordinate denominators. Substituting the real open set above gives $g(z',-e/d)=0$ identically, hence $p\mid g$. The degree bound finishes the proof.
+\end{proof}
+
+\begin{lemma}\label{lem:poles}
+Suppose the support is connected. A quotient of a polynomial in $x$ by a product of powers of the coordinates and of $k(x)$, bounded on generic real $x$ by $C(1+\|x\|)^d$ for some constants $C,d\ge0$, is a polynomial.
+\end{lemma}
+\begin{proof}
+Fix $i$. Choose the other real coordinates in the nonempty open set where all are nonzero and $A_{ij}x_j>0$ for every neighbor $j$ of $i$. As a function of $u=x_i$ the deleted matrix in Lemma~\ref{lem:dense} is
+\[
+ K(x)_{\widehat i,\widehat i}=H+uD,\qquad
+ D=\diag(A_{ji}/x_j)_{j\ne i}\succeq0,\qquad H=H^T.
+\]
+For generic such choices the determinant is not identically zero. All its zeros are real. Indeed a nonreal zero and a nonzero null vector $v$ would give $v^*Dv=0$ by taking imaginary parts, and then $Dv=Hv=0$, contrary to regularity of the pencil.
+
+Thus every possible finite pole in $u$ is real, including the possible pole at zero. The bound extends to the cleared inequality by continuity and removes all poles on each of these lines. Here is an interpolation argument for returning to several variables. Write the quotient as $P/Q$, clearing negative powers with coordinate monomials. For each $i$ there is an open box of base points on which the slices are polynomial of degree at most $D=\deg P$. The boxes may differ with $i$.
+
+Choose one open box $V$ on which $Q$ never vanishes. Fix $D+1$ distinct nodes $a$ in the $i$th interval of $V$, with Lagrange polynomials $L_a$. For a base point $x$, let $P_u$ denote evaluation at $x$ with coordinate $i$ replaced by $u$, and likewise for $Q$. On the original box for $i$, polynomial interpolation gives
+\[
+ P_u\prod_a Q_a=Q_u\sum_a L_a(u)P_a\prod_{c\ne a}Q_c .
+\]
+The cleared formula holds even when some $Q_a=0$, by substituting the polynomial quotient on that line. It is a polynomial identity in the base point, hence holds throughout $V$. Division now shows that $P/Q$ interpolates on $V$ in coordinate $i$. Iterating in all coordinates expresses it on $V$ as the tensor product interpolation polynomial. Clearing $Q$ proves the global identity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fixed}, (1) $\Rightarrow$ (2)]
+All the quotients in (1) are strictly proper. The sum of their residues is the fixed number $m=q_{n-1}(\one)$, where the subscript denotes homogeneous part. First suppose the support is connected. At $b=b(x)$ the denominator has derivative $k(x)\|x\|^2$ at $s=0$. Including cancelled poles with residue zero gives
+\begin{equation}\label{eq:bound}
+ 0\ \le\ R(x):=\frac{q(b(x))}{k(x)}\ \le\ m\|x\|^2 .
+\end{equation}
+By Lemma~\ref{lem:poles}, $R$ is a polynomial. Since $b(cx)=b(x)$ and $k(cx)=c^{-2}k(x)$, it is a quadratic form $x^TBx$, with $B\succeq0$. Thus $q$ and $\tr(B\adj M)$ agree at $b(x)$. Lemma~\ref{lem:dense} gives equality everywhere. The form $R$ also determines $B$ uniquely.
+
+For a component $C$ of a disconnected graph use $b_C(x)$ and $k_C(x)$ from its connected block, leaving the other coordinates $w$ free. Put $p_{\bar C}(w)=\det M_{\bar C,\bar C}(w)$, with empty determinant one. The same residue bound gives
+\[
+ 0\le \frac{q(b_C(x),w)}{k_C(x)p_{\bar C}(w)}\le m\|x\|^2 .
+\]
+For fixed generic $x$, vary just one coordinate of $w$, keeping the rest real and generic. The denominator is affine in that coordinate with nonzero slope. Its only root is real, hence removable by the bound. The remaining polynomial is bounded on the real line, so is constant. Repeating for each coordinate leaves a function of $x$ alone. Applying Lemma~\ref{lem:poles} with any generic fixed $w$ yields a unique quadratic form $x^TB_Cx$.
+
+Subtract $\tr(B\adj M)$ with these diagonal blocks. The remainder vanishes at $(b_C(x),w)$ for each component. The divisibility argument in Lemma~\ref{lem:dense}, with $w$ free, makes it divisible by each component determinant, hence by their product $p$. It has degree less than $n$, so it vanishes.
+\end{proof}
+
+\section{Lifting and the exact number of squares}
+\begin{proof}[Proof of Theorem~\ref{thm:lift}]
+For a monic real-rooted polynomial $P$ of degree $n$ and $Q$ of degree $n-1$ with positive leading coefficient, weak interlacing is equivalent to $Q/P$ having only simple real poles with positive residues after cancellation. For simple roots this follows by evaluating $Q/P'$ at successive roots of $P$, or by strict decrease of a positive sum of simple fractions between poles. Common factors may be removed or inserted without changing weak interlacing. In particular a root of multiplicity $d$ in $P$ forces at least $d-1$ copies in $Q$. We allow $Q=0$ separately.
+
+Choose linear coordinates on $L$ so that $X=M_y(z)=\diag z-A(y)$ with $A$ linear in $y$ and zero on the diagonal. For generic real $y$, all support edges are nonzero. Apply Theorem~\ref{thm:fixed} to $q_y(z)=h(M_y(z))$ for such $y$. We obtain $B(y)\succeq0$ with $\tr B(y)=h(I)$, the coefficient of $s^{n-1}$ in $h(X+sI)$. Every entry of $B(y)$ is therefore uniformly bounded. The converse construction for constant $B$ follows at once by diagonalizing $X$ and reading off the residues of $\tr(B(X+sI)^{-1})$.
+
+It remains to show that $B(y)$ is constant. For a nonempty set $S$ the coefficient of $\prod_{j\notin S} z_j$ in $q_y$ is
+\begin{equation}\label{eq:coeff}
+ \tr\big(B(y)_{S,S}\adj(-A(y)_{S,S})\big).
+\end{equation}
+Indeed, take the derivative in $u$ at zero of $\det(M_y+uB(y))$ and extract the coefficient before differentiating. For $S=\{i\}$ this makes $B_{ii}(y)$ a bounded polynomial, hence constant.
+
+Proceed by graph distance within each component. For vertices $i,j$ at distance $d>0$ take $S$ to be the vertices of a shortest path $P$ between them. It is induced. In \eqref{eq:coeff} all pairs except $\{i,j\}$ have smaller distance, and the endpoint cofactor is $\prod_{ab\in P} A_{ab}(y)$ by expansion along the path. Thus
+\[
+ 2 B_{ij}(y) \prod_{ab\in P} A_{ab}(y)
+\]
+is a polynomial. Every factor in the product is a real linear form. Boundedness forces cancellation of every factor with its full multiplicity, as seen along a transverse line through a generic point of its hyperplane. Hence $B_{ij}(y)$ is a bounded polynomial and constant. This proves the identity for generic $y$, hence for every $y$. Uniqueness follows by fixing one generic $y$.
+\end{proof}
+
+For the next application, return to a fixed $A$ with connected support. Write $F=tp-\tr(B\adj M)$ with $B\succeq0$. For $i\in[n]$ define the Rayleigh difference
+\[
+ \Delta_{ti}F=(\partial_t F)(\partial_i F)-F\partial_t\partial_i F .
+\]
+For square and Hermitian-square criteria for determinantal representations, see \cite{KPV,AV}. In this family even one of these differences determines the required rank.
+
+\begin{theorem}\label{thm:sos}
+For every $i$, the least number of real polynomial squares summing to $\Delta_{ti}F$ is $\rank B$. More precisely, writing $v_i=\adj(M)e_i$, every decomposition $\Delta_{ti}F=\sum_j g_j^2$ has $g_j=a_j^T v_i$ with $\sum_j a_ja_j^T=B$. In any fixed monomial basis containing the entries of $v_i$ in its span, the positive semidefinite Gram matrix is unique.
+\end{theorem}
+\begin{proof}
+Differentiating $q/p=\tr(BM^{-1})$ gives
+\[
+ \Delta_{ti}F=q\partial_i p-p\partial_i q=v_i^T B v_i.
+\]
+A Gram factorization gives the upper bound. Suppose the difference is $\sum_j g_j^2$. Every $g_j$ is independent of $t$ and $z_i$, since the difference is independent of them and a sum of real squares cannot cancel its leading coefficient in either variable.
+
+Here is a version of the substitution that retains all $n$ variables. Define $\beta_i(x)=x_i$ and $\beta_j(x)=b_j(x)$ for $j\ne i$. Replacing row $i$ of $M$ has no effect on its $i$th adjugate column, so
+\[
+ v_i(\beta(x))= k(x)x_i x,\qquad
+ \sum_j \left(\frac{g_j(\beta(x))}{k(x)x_i}\right)^2=x^TBx .
+\]
+The quotients have the denominators allowed by Lemma~\ref{lem:poles} and absolute value at most $\sqrt{\tr B}\|x\|$. They are polynomials. The last identity forces them to be linear forms $a_j^Tx$ by comparing highest degrees and constant terms. Polarization gives $B=\sum_j a_j a_j^T$.
+
+For generic $z$ the vector $v=v_i(z)$ has full support. Indeed at generic $b(x)$ it is a nonzero multiple of $x$ by Lemma~\ref{lem:dense}. If $z_i\ne0$, set $x=z_i v/(e_i^Tv)$. Then $M(z)v=p(z)e_i$ gives $\beta(x)=z$. Thus $g_j=a_j^Tv_i$ identically. If $v_i=Cm$ for a vector $m$ of distinct monomials, any positive semidefinite Gram matrix in this basis factors into rows representing the $g_j$. It must equal $C^TBC$, by uniqueness of monomial coefficients.
+\end{proof}
+
+\begin{corollary}\label{cor:herm}
+The polynomial $F$ is of the form $\det(\diag(t,z)-H)$ for a constant Hermitian matrix $H$ if and only if $\rank B\le2$. The corresponding real symmetric threshold is one.
+\end{corollary}
+\begin{proof}
+For any such determinant the two-by-two complementary minor identity makes $\Delta_{ti}F$ a squared modulus of a cofactor, a sum of at most two real squares (one in the real case). Apply Theorem~\ref{thm:sos}. Conversely, write $B=aa^T+bb^T$ and border $A$ by the column $a+\mathrm{i}b$, its conjugate transpose, and a zero diagonal entry. Expansion of the bordered determinant gives $F$ by symmetry of $\adj M$. Take $b=0$ for rank at most one.
+\end{proof}
+
+
+\section{Weights and supports of one-element extensions}
+
+Let $U=(u_e)_{e\in E}$ be a real matrix of row rank $r\ge1$. Put
+\[
+ X(z)=\sum_{e\in E} z_e u_eu_e^T,\qquad
+ p_U(z)=\det X(z)=\sum_{|S|=r}\det(U_S)^2 z^S ,
+\]
+where $z^S=\prod_{e\in S}z_e$ and $U_S$ denotes the submatrix of columns in $S$. We consider homogeneous extensions $p_U(z)+w h(z)$ of degree $r$. A change of row basis multiplies the determinant by a positive constant. Divide the entire extension by that constant when working in new coordinates. In this way a chosen basis of columns can be taken to be the standard basis.
+
+\begin{theorem}\label{thm:weights}
+In these normalized coordinates, the extension $p_U+w h$ is real stable if and only if
+\[
+ h=\tr(B\adj X),\qquad B\succeq0.
+\]
+There is a unique such $B$ that is block diagonal on the support components of the pencil. In particular every stable extension is a convex combination of polynomials $p_{[U\,a]}(z,w)$ obtained by adding one real column. If the support is connected, the minimum number of terms in a convex combination is $\max(1,\rank B)$. For each nonzero column $u_e$, the minimum number of squares in $\Delta_{we}(p_U+wh)$ in this connected case is $\rank B$.
+\end{theorem}
+\begin{proof}
+Write $z=(z',y)$ using the basis first. The pencil is $\diag z'-A(y)$ with $A(y)=-\sum_{e\ {\rm outside\ the\ basis}}y_eu_eu_e^T$. Diagonal terms in $A(y)$ can be absorbed by a translation of $z'$ when extracting coefficients. There may be linear dependencies among the rank-one matrices.
+
+Since $t\mapsto-1/t$ permutes $\HH$, stability is equivalent to stability of $tp_U-h$. For all variables in $\HH$, $X$ has positive definite imaginary part and $\operatorname{Im}(h/p_U)\le0$ under this condition. Fix real $y$ and put $z'=b+s\one$ with $b$ real and $s\in\HH$. The denominator remains nonzero, so the inequality persists by a limit from $y+\mathrm i\epsilon\one$. The pole argument of Theorem~\ref{thm:fixed} gives a matrix $B(y)$ for generic $y$. The trace is fixed by the degree-$r-1$ part in $z'$. The coefficient induction in the proof of Theorem~\ref{thm:lift} now applies verbatim, including when the map from $y$ to the off-diagonal entries has a kernel. Thus $B$ is constant and unique with the specified block condition. Conversely such a $B$ gives $\operatorname{Im}(h/p_U)\le0$ by the inverse matrix identity.
+
+If $B=\sum_{\nu=1}^s a_\nu a_\nu^T$ with $s>0$, the rank-one determinant identity gives
+\[
+ p_U+wh=\frac1s\sum_{\nu=1}^s p_{[U\,\sqrt{s}a_\nu]}(z,w).
+\]
+For $B=0$ append the zero column. In the connected case uniqueness gives the converse bound since a mixture of $s$ columns gives a matrix of rank at most $s$.
+
+Finally, $\Delta_{we}=(\adj(X)u_e)^TB(\adj(X)u_e)$ by differentiation. For the lower bound choose a basis containing $e$. Connectivity persists under this change. Indeed the graph in a normalized basis joins two rows if some column uses both. Its components correspond to the direct summands of the column matroid after discarding loops, since the support of each nonbasis column together with its index forms its fundamental circuit. A basis change transforms $B$ by invertible congruence after the common normalization. Specializing the remaining $y$ at generic real values preserves every sum of squares and reduces to Theorem~\ref{thm:sos}. The positive common scaling of the polynomial has no effect on the length.
+\end{proof}
+
+A matroid has the \emph{half-plane property} (HPP) if the sum of its basis monomials with coefficients one is stable. It has the \emph{weak half-plane property} (WHPP) if some strictly positive weights on precisely these monomials give a stable polynomial. This agrees with the complex-coefficient definition by the same-phase theorem \cite[Theorem 6.1]{COSW}. A matroid is binary if representable over $\mathbb F_2$. We use the characterization of regular matroids by totally unimodular representations.
+
+\begin{theorem}\label{thm:binary}
+Let $M$ be a finite matroid with an element $e$ such that $M\setminus e$ or $M/e$ is binary. The following are equivalent.
+\begin{enumerate}
+\item $M$ has the weak half-plane property.
+\item $M$ is representable over $\mathbb Q$.
+\item $M$ is representable over $\mathbb C$.
+\end{enumerate}
+If $M\setminus e$ is binary and $e$ is not a coloop, any fixed totally unimodular representation of the deletion of full row rank can be extended by one rational column in case (1).
+\end{theorem}
+\begin{proof}
+Rational representations are complex representations, and the complex Cauchy--Binet construction gives (3) $\Rightarrow$ (1) \cite[Theorem 8.1]{COSW}. Both representability and WHPP are invariant under duality. For the latter, replace a basis polynomial $f$ by $z^E f(-1/z)$ up to an overall sign, taking reciprocals coordinatewise. It therefore suffices to prove (1) $\Rightarrow$ (2) for a binary deletion $N=M\setminus e$.
+
+The deletion has WHPP by specialization at zero, or by removing a monomial factor for a coloop. Hence $N$ is regular by \cite[Theorem 1.4]{BG}. Loops and coloops are immediate, as is the rank-zero case. Otherwise take a stable weighting $p(z)+w h(z)$ of $M$, where $p$ is a stable weighting of $N$.
+
+We spell out the normalization of $p$. In the notation of \cite{BG}, its vector of log coefficients belongs to $V_N$ by Theorem 2.1. For a binary matroid the inner Tutte group is torsion by Proposition 3.6, so Theorem 3.3 and $W_N\subseteq V_N$ give $V_N=W_N$. Thus each coefficient is a product of positive scalars indexed by the elements of its basis. Rescaling the old variables in the entire extension makes every coefficient of $p$ one. For a fixed full-row-rank totally unimodular representation $U$ of $N$, we now have $p=p_U$. Normalizing basis columns uses a rational row operation of determinant $\pm1$.
+
+By Theorem~\ref{thm:weights}, for some real columns $a_\nu$ and each $(r-1)$-set $S$,
+\begin{equation}\label{eq:support}
+ [z^S]h=\sum_\nu \det[U_S\,a_\nu]^2 .
+\end{equation}
+Inside $\mathbb Q^r$ let $D$ be the intersection of the kernels of $a\mapsto\det[U_S\,a]$ over precisely the zero coefficients. All $a_\nu$ belong to its real scalar extension. Each positive coefficient in \eqref{eq:support} therefore gives a functional nonzero on $D$, by rational row reduction. A finite union of proper subspaces cannot cover a vector space over $\mathbb Q$. Choose a rational $a\in D$ avoiding all these kernels. Cauchy--Binet shows that $[U\,a]$ represents $M$. Undoing the row operation proves the last assertion.
+\end{proof}
+
+The binary hypothesis concerns a minor of the original matroid. For example, $U_{2,4}$ is nonbinary but deleting any element gives a binary matroid. For related work on weight spaces see \cite[Section 4]{KS}. Theorem~\ref{thm:binary} does not assert that a prescribed stable weighting is itself a squared-minor weighting of a single real representation. Equation~\eqref{eq:support} preserves only its support when we choose $a$.
+
+\section{Cuts and the half-plane property}\label{sec:cuts}
+
+Let $G$ be a finite connected graph with at least two vertices. A \emph{bond} is a cut $\delta(S)$ with both shores nonempty and connected. Write $p_G$ for the spanning-tree polynomial. For each spanning forest $D$ with two components, let $S_D$ be the vertex set of either component. Consider arbitrary real numbers $c_D$.
+
+\begin{proposition}\label{prop:cut}
+The polynomial
+\[
+ p_G+w\sum_D c_D z^D
+\]
+is real stable if and only if there exist real Euclidean vectors $b_v$, one per vertex, satisfying
+\[
+ \sum_v b_v=0,\qquad
+ c_D=\left\|\sum_{v\in S_D} b_v\right\|^2\quad\text{for every }D.
+\]
+If the cycle matroid is connected, the Gram matrix of the $b_v$ is unique and its rank equals the length of every Rayleigh difference involving $w$ and a nonloop edge.
+\end{proposition}
+\begin{proof}
+Take $U$ to be an oriented incidence matrix with one vertex row removed. Its nonzero maximal minors have absolute value one. For a forest $D$ as above choose the shore missing the removed vertex. The functional $a\mapsto\det[U_D\,a]$ equals the sum over that shore up to sign. Both annihilate the columns of $U_D$ and have absolute value one on a column crossing the cut. Factor $B$ as a sum of outer products as in \eqref{eq:support}, take the rows of the factor as vertex vectors, and give the removed vertex the negative of their sum. Conversely such vectors supply a factor. Dependent $(r-1)$-sets contribute zero automatically. The last claim follows by Theorem~\ref{thm:weights}, undoing the row normalization.
+\end{proof}
+
+\begin{example}[A support obstruction on $K_{2,4}$]\label{ex:sz}
+Slilaty and Zaslavsky \cite[Theorem 3.1 and Section 4.3]{SZ} construct a linear class of three bonds on $K_{2,4}$ which cannot be realized by gains. We show that the corresponding complete join matroid fails WHPP. With poles $s,t$ and middle vertices $1,2,3,4$, the designated shores are
+\[
+ \{s\},\quad \{s,1,2\},\quad \{s,3,4\}.
+\]
+These are precisely the bonds for which a spanning two-forest with that cut fails to form a basis with the new element. Indeed the old hyperplane complementary to such a bond spans the new element exactly when the bond remains a cocircuit. If stable weights existed, the normalization in Theorem~\ref{thm:binary} and Proposition~\ref{prop:cut} would make all three vector sums zero. Adding the last two sums and subtracting the first shows that the sum on $\{s,1,2,3,4\}$ is zero as well. Its bond is not designated, a contradiction.
+\end{example}
+
+\begin{theorem}\label{thm:theta}
+Let $G$ consist of $k\ge2$ internally disjoint paths of positive lengths $\ell_1,\ldots,\ell_k$ between two distinct poles $s,t$, with parallel edges allowed. The free extension of its cycle matroid has HPP if and only if
+\begin{equation}\label{eq:theta}
+ \sum_{j=1}^k\frac{1}{\ell_j}\ \ge\ k-2 .
+\end{equation}
+In the stable cases every Rayleigh difference pairing the new element with an old edge has length $|V(G)|-1$ for strict inequality and $|V(G)|-2$ for equality.
+\end{theorem}
+\begin{proof}
+In a free extension every spanning two-forest forms a basis with the new element. Thus every bond must have squared norm one in Proposition~\ref{prop:cut}. Every bond arises from a two-forest by choosing a spanning tree on each shore.
+
+Omit $t$ and denote $b_s$ by $a$. On path $j$ let $u_{j,1},\ldots,u_{j,m_j}$ be its internal vectors, with $m_j=\ell_j-1$. If a bond leaves the poles on the same shore, its other shore is a nonempty interval of internal vertices on one path. All such intervals occur. The interval sums have squared norm one exactly when the Gram block on that path is
+\[
+ C_m=\begin{pmatrix}
+ 1&-1/2&&\\
+ -1/2&1&\ddots&\\
+ &\ddots&\ddots&-1/2\\
+ &&-1/2&1
+ \end{pmatrix}_{m\times m}.
+\]
+Indeed second differences of squared interval norms recover twice the inner product of the endpoints, with the empty interval assigned zero. Use $C_1=(1)$ and omit empty blocks.
+
+A shore containing $s$ but not $t$ consists of $s$ and arbitrary prefixes on each path. Write $P_{j,h}$ for the first $h$ vectors summed on path $j$. The empty choice gives $\|a\|^2=1$. A single nonempty prefix gives $\langle a,P_{j,h}\rangle=-1/2$. Two prefixes on distinct paths have zero inner product by subtracting the two single-prefix equations. Taking differences forces orthogonality across paths and gives $\langle a,u_{j,h}\rangle=-\tfrac12$ for $h=1$ and zero otherwise. These conditions also suffice for every choice of prefixes.
+
+The forced Gram matrix has diagonal blocks $1,C_{m_1},\ldots,C_{m_k}$, with only the indicated first-coordinate couplings to $a$. Expanding a tridiagonal determinant gives $\det C_m=(m+1)2^{-m}$ and $(C_m^{-1})_{11}=2m/(m+1)$ for $m>0$. All nonempty blocks are positive definite by their leading minors. Their Schur complement is
+\[
+ 1-\frac12\sum_{j=1}^k\frac{m_j}{m_j+1}
+   =\frac12\left(2-k+\sum_j\frac1{\ell_j}\right).
+\]
+Its sign gives \eqref{eq:theta} and its vanishing lowers the rank by one. Any two edges belong to a common cycle, so Proposition~\ref{prop:cut} gives the lengths.
+\end{proof}
+
+In particular the free extension for $K_{2,k}$ has HPP precisely for $k\le4$. The boundary $k=4$ gives length four. All these free extensions have WHPP by adjoining a generic rational column to the incidence representation. For three paths the triples $(2,3,5)$, $(2,3,6)$ and $(2,3,7)$ exhibit the three signs of the Schur complement. The criterion concerns equal basis weights, unlike the support obstruction of Example~\ref{ex:sz}.
+
+\paragraph{The list of admissible lengths.}
+Each path of length one contributes equally to both sides of \eqref{eq:theta} and can be erased from the list. Among the remaining lengths, each reciprocal is at most $1/2$, so at most four lengths remain. For at most two there is no restriction. Four are possible only for $(2,2,2,2)$. For three, write the lengths in increasing order $a\le b\le c$. Then $a\le3$, and $a=3$ forces $b=c=3$. If $a=2$, the inequality $1/b+1/c\ge1/2$ gives exactly
+\[
+ (2,2,c)\quad(c\ge2),\qquad
+ (2,3,c)\quad(3\le c\le6),\qquad
+ (2,4,4).
+\]
+For instance, increasing just the longest path by one edge can preserve HPP while lowering the rank relative to the number of vertices. A further subdivision can destroy HPP.
+
+\clearpage
+\section*{Formal verification and scope}
+The accompanying Lean project formalizes the length and summand assertions of Theorem~\ref{thm:sos} for arbitrary dimension. It uses $T(x)=\prod_j x_j$ and the polynomial
+\[
+ W_i(x)=\adj\!\big(\diag(Ax)-\diag(x)A\big)_{ii}.
+\]
+On the kernel locus $W_i=T x_i k$, so $T v_i(\beta(x))=W_i(x)x$. The formal version of Lemma~\ref{lem:poles} uses a coordinate monomial times a power of $W_i$ as denominator and a continuous majorant on a dense set after clearing denominators. It allows different boxes for the slices. The theorem \texttt{SAC.connected\_pole\_removal} uses arbitrary nonnegative integer exponents. In the sum of squares argument a separate proof specializes the interpolation to degree one after cancellation of split univariate factors.
+
+The declaration \texttt{SAC.theorem\_3\_1} takes real symmetric $A$ with connected support, an index $i$, and positive semidefinite $B$. Each square root is a polynomial in $t$ with coefficients in $\R[z]$. The proof differentiates formally in $t$ and in a shift of $z_i$, eliminates any $t$ dependence of the summands, and proves their identities in the polynomial ring. The declaration \texttt{SAC.rayleigh\_sos\_length} expresses the minimum using \texttt{IsLeast}. The coefficient identity \texttt{SAC.gram\_coefficients} computes the monomial Gram entries from a factorization. Passing from an abstract positive semidefinite Gram matrix to a sum of squares uses the ordinary Gram factorization.
+
+The interlacer and matroid theorems are given as paper proofs. A separate exact calculation checks the cut equations on 130 multisets of lengths, including the three tests near the boundary with $(a,b)=(2,3)$ and $c=5,6,7$. It also checks basis exchange for Example~\ref{ex:sz}. These finite tests do not establish the general results.
+
+\paragraph{Provenance.}
+Generative AI tools assisted with the mathematical arguments, writing and formalization. This draft is for independent mathematical review.
+
+\begin{thebibliography}{9}
+\bibitem{AV} A. Al Ahmadieh and C. Vinzant.
+\emph{Determinantal representations and the image of the principal minor map}.
+\href{https://arxiv.org/abs/2205.05267}{arXiv:2205.05267}, Theorem 5.6.
+\bibitem{BG} P. Br\"and\'en and R. S. Gonz\'alez D'Le\'on.
+\emph{On the half-plane property and the Tutte group of a matroid}.
+\href{https://arxiv.org/abs/0906.1071}{arXiv:0906.1071}, Theorems 1.4, 2.1 and 3.3, Proposition 3.6.
+\bibitem{COSW} Y.-B. Choe, J. G. Oxley, A. D. Sokal and D. G. Wagner.
+\emph{Homogeneous multivariate polynomials with the half-plane property}.
+\href{https://arxiv.org/abs/math/0202034}{arXiv:math/0202034}, Sections 4, 6 and 8.
+\bibitem{KPV} M. Kummer, D. Plaumann and C. Vinzant.
+\emph{Hyperbolic polynomials, interlacers, and sums of squares}.
+\href{https://arxiv.org/abs/1212.6696}{arXiv:1212.6696v2}, Proposition 4.1 and Examples 6.1--6.2.
+\bibitem{KS} M. Kummer and D. Sawall.
+\emph{Three results related to the half-plane property of matroids}.
+\href{https://arxiv.org/abs/2402.01272}{arXiv:2402.01272}, Section 4.
+\bibitem{SZ} D. Slilaty and T. Zaslavsky.
+\emph{Cobiased graphs: Single-element extensions and elementary quotients of graphic matroids}.
+\href{https://arxiv.org/abs/2401.17616}{arXiv:2401.17616}, Theorem 3.1 and Section 4.3.
+\end{thebibliography}
+\end{document}

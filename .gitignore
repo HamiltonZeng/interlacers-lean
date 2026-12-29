@@ -1,0 +1,9 @@
+/tmp/
+__pycache__/
+*.zip
+
+.DS_Store
+*.aux
+*.log
+*.out
+*.synctex.gz

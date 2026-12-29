@@ -1,0 +1,117 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.07in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={How many bordered determinants are needed?},pdfauthor={Research draft}}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\pagestyle{myheadings}
+\markright{\small\itshape How many bordered determinants are needed?\hfill Research draft\qquad}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries How many bordered determinants are needed?\par}
+\vspace{5pt}
+{\large Fixed principal minors, Gram rank and path signings\par}
+\vspace{7pt}
+{\small Supplement to \emph{Interlacers of symmetric pencils containing the diagonal}\\
+28 December 2026 \quad $\cdot$ \quad Working draft for independent review}
+\end{center}
+
+\noindent
+A matching polynomial can be written as an average of signed determinants. For a graph made of $k$ internally disjoint paths joining two terminals, we show that precisely $\lceil k/2\rceil$ phase assignments suffice when arbitrary positive probabilities are allowed, and fewer are impossible. For real signs the lower bound is $k$. Equality is equivalent to the existence of a real Hadamard matrix of order $k$. We derive these statements by counting the terms needed for a general bordered determinant with a prescribed deletion polynomial. The arguments below are independent of the lifting theorem in the main draft.
+
+\section*{1. A rank formula with a fixed deletion}
+Fix a real symmetric $n\times n$ matrix $A$, $n\ge1$. Let $U$ range over the connected components of the graph with edges $ij$ for $i\ne j$ and $A_{ij}\ne0$. Put
+\[
+ M=\diag z-A,\quad p=\det M,\quad
+ F_B=t p-\tr(B\adj M),\quad r=\max_U\rank B_{U,U},
+\]
+where $B$ is real positive semidefinite. The off-block entries of $B$ play no role. Fix a field $\mathbb K=\R$ or $\C$. A permitted term is
+\[
+ D_{H,w}=\det\begin{pmatrix} t&-w^*\\-w&\diag z-H\end{pmatrix},
+ \qquad H=H^*,\quad \det(\diag z-H)=p,\quad w\in\mathbb K^n .
+\]
+In particular, the same polynomial must be left by deleting the first row and column of \emph{each} term. Define $N_{\mathbb K}$ as the least number of terms in a convex combination equal to $F_B$.
+
+\begin{theorem}\label{count}
+One has $N_{\R}=\max(1,r)$ and $N_{\C}=\max(1,\lceil r/2\rceil)$. In either case equal weights attain the minimum, and every core $H$ in the construction can be $A$.
+\end{theorem}
+
+We give the two elementary identifiability arguments explicitly. The first is a special case of the principal-minor fiber problem studied in \cite{AA}.
+
+\begin{lemma}\label{switch}
+Every permitted core is diagonally unitarily similar to $A$, with signs sufficient in the real case.
+\end{lemma}
+\begin{proof}
+The coefficients of $p$ give all principal minors up to their prescribed signs. Orders one and two determine the diagonal and all edge magnitudes. On each oriented edge write $\rho_{ij}=H_{ij}/A_{ij}$, so $|\rho_{ij}|=1$ and $\rho_{ji}=\overline{\rho_{ij}}$. In a chordless cycle minor, only the two full cycle permutations can change its value. Equality gives $\operatorname{Re}\prod\rho_{ij}=1$, hence product one. A chord splits any other cycle into two shorter ones with opposite orientations on the chord. All cycle products are therefore one. Propagating a phase from a root along a spanning tree in each component gives the required diagonal conjugation.
+\end{proof}
+
+\newpage
+\begin{lemma}\label{recover}
+For real symmetric $B$ the polynomial $\tr(B\adj M)$ determines every entry of every $B_{U,U}$.
+\end{lemma}
+\begin{proof}
+For $S\ne\varnothing$, the coefficient of $\prod_{j\notin S}z_j$ is $\tr(B_{S,S}\adj(-A_{S,S}))$, by differentiating $\det(M+sB)$ in $s$ at zero. Singletons recover the diagonal. For vertices $i,j$ at distance $d$, choose $S$ to consist of the vertices of a shortest path between them. That path is induced. Every pair other than its endpoints has smaller distance. The unknown $B_{ij}$ has coefficient twice the nonzero product of the edge entries along the path, by expansion of the endpoint cofactor. Induction on $d$ finishes the recovery.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{count}]
+Use Lemma~\ref{switch} to take $H=A$, absorbing the phases into $w$. Write $w=a+\mathrm{i}b$ with real vectors $a,b$ and $b=0$ in the real case. Expansion gives
+\[
+ D_{A,w}=tp-w^*\adj(M)w=F_{aa^T+bb^T}.
+\]
+By Lemma~\ref{recover}, a combination of $s$ terms represents every block of $B$ as a sum of at most $s$ real rank-one matrices for real borders and at most $2s$ for complex borders. This proves the lower bounds.
+
+For the reverse bounds, take $s$ equal to the proposed minimum, and set $d=1$ or $2$ respectively. Factor each positive semidefinite block as $B_{U,U}=V_UV_U^T$, padding $V_U$ with zero columns to width $ds$. Stack the factors vertically to obtain columns $v_1,\ldots,v_{ds}$. The resulting Gram matrix agrees with $B$ on every diagonal block. Use $w_j=\sqrt{s}\,v_j$ over $\R$ and $w_j=\sqrt{s}(v_{2j-1}+\mathrm{i}v_{2j})$ over $\C$. The uniform average has the required polynomial, since $\adj M$ vanishes across components.
+\end{proof}
+
+\paragraph{What the rank counts.}
+For instance, two disconnected blocks of ranks three and five require five real terms or three complex terms. The columns can be shared between blocks because the polynomial never observes their cross terms. The theorem imposes no per-term magnitude constraint on $w$. That extra constraint matters for signed graph models.
+
+\section*{2. Exact counts when only the phases may vary}
+Let $G$ be a simple graph consisting of $k\ge2$ internally disjoint paths between two terminals, with distinct first edges. Allow any positive edge magnitudes $a_e$. Write
+\[
+ m_G(z)=\sum_{D\ {\rm matching}}\,\prod_{e\in D}(-a_e^2)
+                             \prod_{v\notin V(D)}z_v.
+\]
+Attach unit complex phases to oriented edges, conjugating on reversal, and take the determinant of the diagonal variable matrix minus this Hermitian adjacency matrix. For signings the phases are restricted to $\{1,-1\}$. We seek a convex combination equal to $m_G$ as a \emph{multivariate} polynomial. The classical sign average is reviewed in \cite{MSS}. Here we minimize support.
+
+\begin{corollary}\label{paths}
+The minimum number of phase assignments is $\lceil k/2\rceil$. For real signings the minimum is at least $k$ and at most the smallest power of two at least $k$. It is exactly $k$ if and only if a real Hadamard matrix of order $k$ exists.
+\end{corollary}
+\begin{proof}
+Delete one terminal. The remaining graph is a tree, so by diagonal conjugation every remaining edge can be made positive. The first edges now have phases $\xi_1,\ldots,\xi_k$. Splitting matchings according to their edge at the deleted terminal gives $m_G=F_B$ with $B$ diagonal, equal to the squared first-edge magnitudes on its $k$ neighbors and zero elsewhere. Border expansion and Lemma~\ref{recover} give the exact condition for a random assignment:
+\[
+          \mathbb E\operatorname{Re}(\xi_i\overline{\xi_j})=\delta_{ij}.
+\]
+To see the condition entry by entry, let $a_i$ be the magnitude of the first edge of path $i$. The averaged real Gram entry for neighbors $i,j$ is $a_i a_j$ times the expectation on the left. Its diagonal is already correct and its off-diagonal must vanish. Positivity of all $a_i$ allows division. The rank bounds in Theorem~\ref{count} apply with $r=k$.
+
+For the complex upper bound use phases $\xi_j=\exp(2\pi\mathrm{i}lj/k)$ for uniformly random $l$ modulo $k$, with $j=0,\ldots,k-1$. The geometric sum gives the identity above. Pairing $l$ and $-l$ yields $\lfloor k/2\rfloor+1$ terms, which is optimal for odd $k$. For even $k$ use $l+1/2$ in place of $l$. The geometric sum is still zero off the diagonal. Conjugation now pairs $l$ with $-l-1$ without fixed points, leaving exactly $k/2$ terms.
+
+For real signs and $k$ terms of weights $p_l>0$, put $S_{lj}=\xi_j^{(l)}$. Then $\diag(\sqrt{p_l})S$ is square with orthonormal columns, so every row has norm one. Thus $kp_l=1$ and $S$ is Hadamard. The converse uses its uniform row distribution. For the general upper bound take the first $k$ columns of a Sylvester matrix of the next power-of-two order, built from $(1)$ by repeatedly replacing $S$ by $\left(\begin{smallmatrix}S&S\\S&-S\end{smallmatrix}\right)$. Normalizing the first column to one identifies the sign condition with pairwise independent balanced signs on the other columns, a classical link discussed in \cite{GP}.
+\end{proof}
+
+\paragraph{Three paths.}
+For $K_{2,3}$ take the all-ones phase row with weight $1/3$ and $(1,\omega,\omega^2)$ with weight $2/3$, where $\omega=\exp(2\pi\mathrm{i}/3)$. Every off-diagonal average is $1/3+(2/3)(-1/2)=0$. Real signings require four rows, since two sign rows of odd length cannot be orthogonal. Allowing variable magnitudes as in Theorem~\ref{count} instead gives three real terms.
+
+\paragraph{Verification boundary.}
+The accompanying Lean files check the Gram rank implication and the three-path calculations in real coordinates. In particular, after normalizing the first sign to $+1$, the three vanishing correlations and total mass one force the four sign-type probabilities to be $1/4$ each. For the complex example, the planar calculation assumes $y^2=3/4$ and uses $(-1/2,\pm y)$ for the two nonreal phases. The reductions from determinants, the general construction and the minimum counts are proved here on paper. A separate exact computation checks the Fourier averages for $2\le k\le32$. This AI-assisted draft has not been independently refereed.
+
+\small
+\begin{thebibliography}{3}\setlength{\itemsep}{1pt}
+\bibitem{AA} A. Al Ahmadieh. \emph{The Fiber of the Principal Minor Map}. \href{https://arxiv.org/abs/2309.00806}{arXiv:2309.00806}.
+\bibitem{GP} D. Gavinsky and P. Pudl\'ak. \emph{On the joint entropy of $d$-wise-independent variables}. \href{https://users.math.cas.cz/~pudlak/pairwise.pdf}{Comment. Math. Univ. Carolin. 57 (2016), 333--343}.
+\bibitem{MSS} A. Marcus, D. Spielman and N. Srivastava. \emph{Interlacing Families I: Bipartite Ramanujan Graphs of All Degrees}. \href{https://arxiv.org/abs/1304.4132}{arXiv:1304.4132}.
+\end{thebibliography}
+\end{document}

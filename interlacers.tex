@@ -1,0 +1,334 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.06in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Interlacers of symmetric pencils containing the diagonal},pdfauthor={Research draft}}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vv}{\mathbf v}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\supp}{\operatorname{supp}}
+\pagestyle{myheadings}
+\markright{\small\itshape Interlacers of symmetric pencils containing the diagonal\hfill Research draft\qquad}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries Interlacers of symmetric pencils containing the diagonal\par}
+\vspace{5pt}
+{\large Stable extensions and cycle corrections to matching polynomials\par}
+\vspace{9pt}
+{\small Research draft for independent review \quad $\cdot$ \quad 28 December 2026}
+\end{center}
+
+\begin{abstract}
+On a real symmetric matrix space containing every diagonal matrix, we prove that every oriented interlacer of the restricted determinant lifts to a positive semidefinite directional derivative of the full determinant. The lift is unique on each connected support block. Our proof bounds residues at prescribed kernel vectors and removes rational denominators one coordinate at a time. For a fixed connected off-diagonal part we also compute the minimum number of squares in each Rayleigh difference involving a new variable. Applied to a graph that becomes a forest on deleting one vertex, the result classifies real stable polynomials satisfying the forest deletion identities by correlation matrices. This gives joint constraints on overlapping cycles. Without stability, the inertia and difference statements of \cite{SAC} yield cycle bounds and a formula on $K_{2,k}$ that recovers the normalized Euler characteristic at positive branch widths from degree-two lengths.
+\end{abstract}
+
+\section{The lifting question}
+Write $\Sym_n$ for the real symmetric matrices. Let $L\subseteq\Sym_n$ be a linear subspace containing all diagonal matrices. Its support graph has vertex set $[n]$ and an edge $ij$ if some $X\in L$ has $X_{ij}\ne0$, with $i\ne j$. Put $p_L(X)=\det X$ on $L$.
+
+An \emph{oriented interlacer} of $p_L$ is the zero form or a homogeneous real polynomial $h$ of degree $n-1$ on $L$ with $h(I)>0$ for which the roots of $h(X+sI)$ weakly interlace those of $p_L(X+sI)$ for every $X\in L$. Roots are counted with multiplicities. The orientation fixes the otherwise arbitrary sign.
+
+\begin{theorem}\label{thm:lift}
+The cone of oriented interlacers of $p_L$ is
+\[
+  \big\{X\longmapsto \tr(B\adj X):\ B\succeq0,\ B_{ij}=0
+   \text{ across distinct support components}\big\}.
+\]
+Each interlacer has exactly one such $B$. Thus the cone is linearly isomorphic to a product of positive semidefinite cones, one of order $|C|$ for each component $C$.
+\end{theorem}
+
+Kummer, Plaumann and Vinzant \cite[Proposition 4.1 and Examples 6.1--6.2]{KPV} prove the forward construction for definite pencils and compute the two extremes, the diagonal and full symmetric spaces. The question here is whether restriction to an intermediate space creates additional interlacers. Theorem~\ref{thm:lift} rules this out even when distinct off-diagonal entries satisfy linear relations. For example, the space $\{\diag z-sA\}$ already has the entire cone $\Sym_n^+$ as interlacers when $A$ has connected support. The representation follows also after a congruence whenever the space contains $u_i u_i^T$ for a basis $(u_i)$, using the positive direction $\sum_i u_i u_i^T$.
+
+A second motivation comes from the forest formula and finite differences in synthetic arithmetic cohomology \cite[Theorem 13.17 and p.~111]{SAC}. Helminen \cite[Theorem 6.1]{H} characterized a stable correction on a single cycle. Section~\ref{sec:graph} derives a joint test when many cycles pass through one vertex. These are statements about possible stable polynomial extensions. Sections~\ref{sec:inertia}--\ref{sec:reconstruct} use inertia directly, without stability.
+
+\section{The fixed off-diagonal problem}
+Fix $A\in\Sym_n$, write $M(z)=\diag z-A$ and $p(z)=\det M(z)$, and set $\HH=\{s\in\mathbb C:\operatorname{Im}s>0\}$. A real polynomial is \emph{real stable} if it is nonzero whenever all its arguments belong to $\HH$.
+
+\begin{theorem}\label{thm:fixed}
+Let $q\in\R[z]$ have total degree at most $n-1$. The following are equivalent.
+\begin{enumerate}
+\item For every $b\in\R^n$, the rational function
+$q(b+s\one)/p(b+s\one)$ has only simple poles with nonnegative residues after cancellation.
+\item There is a positive semidefinite $B$, block diagonal on the support components of $A$, such that $q=\tr(B\adj M)$.
+\item $F(t,z)=t p(z)-q(z)$ is real stable.
+\end{enumerate}
+The matrix in (2) is unique. No individual degree bound on $q$ is needed.
+\end{theorem}
+
+For (2) $\Rightarrow$ (3), the imaginary part of $M$ is positive definite on $\HH^n$, so $M$ is invertible and
+$\operatorname{Im} M^{-1}=-M^{-*}(\operatorname{Im}M)M^{-1}\prec0$.
+Hence $q/p=\tr(BM^{-1})$ has nonpositive imaginary part and cannot equal $t\in\HH$. For (3) $\Rightarrow$ (1), restrict that same inequality for $q/p$ to $z=b+s\one$. The denominator has only real roots. Near a real pole, a leading term $c(s-s_0)^{-d}$ with real $c\ne0$ has imaginary parts of both signs in the upper half-plane if $d\ge2$. For $d=1$ the sign requires $c>0$.
+
+We prove the converse using two elementary facts about kernel vectors. Throughout the connected case, $x$ has no zero coordinate and
+\[
+ b_i(x)=(Ax)_i/x_i,\qquad K(x)=M(b(x)),\qquad K(x)x=0.
+\]
+
+\begin{lemma}\label{lem:dense}
+Suppose the support of $A$ is connected. Generically $\adj K(x)=k(x)xx^T$ with $k$ a nonzero rational function. If a polynomial $g$ of degree $<n$ vanishes at $b(x)$ for generic real $x$, then $g=0$.
+\end{lemma}
+\begin{proof}
+The polynomial $p$ is irreducible. In a nontrivial factorization, multiaffinity forces the two factors to use disjoint sets of variables. Scale their leading monomials to have coefficient one. Comparing the coefficients missing $i$, missing $j$, and missing both, for $i,j$ on opposite sides, yields $A_{ii}A_{jj}-A_{ij}^2=A_{ii}A_{jj}$. This contradicts connectivity.
+
+Here are details ensuring enough real points. Write $p=z_n d+e$ with $d\ne0$. Over the rational function field in the first $n-1$ variables put $z_n=-e/d$. None of the principal cofactors $\partial_i p$ vanish identically there, since otherwise irreducibility and polynomial division would give $p\mid\partial_i p$. Thus for a real open set of the first $n-1$ coordinates the resulting matrix has corank one and every principal cofactor is nonzero. Its kernel is spanned by a vector $x$ with every entry nonzero, and then $z=b(x)$. This proves the generic rank claim, with
+\[
+ k(x)=\det K(x)_{\widehat i,\widehat i}/x_i^2
+ \qquad(1\le i\le n),
+\]
+where a hat denotes deletion. A rational identity $g(b(x))=0$ holds at all full-support $x$ by clearing the coordinate denominators. Substituting the real open set above gives $g(z',-e/d)=0$ identically, hence $p\mid g$. The degree bound finishes the proof.
+\end{proof}
+
+\begin{lemma}\label{lem:poles}
+Suppose the support is connected. A quotient of a polynomial in $x$ by a product of powers of the coordinates and of $k(x)$, bounded on generic real $x$ by $C(1+\|x\|)^d$ for some constants $C,d\ge0$, is a polynomial.
+\end{lemma}
+\begin{proof}
+Fix $i$. Choose the other real coordinates in the nonempty open set where all are nonzero and $A_{ij}x_j>0$ for every neighbor $j$ of $i$. As a function of $u=x_i$ the deleted matrix in Lemma~\ref{lem:dense} is
+\[
+ K(x)_{\widehat i,\widehat i}=H+uD,\qquad
+ D=\diag(A_{ji}/x_j)_{j\ne i}\succeq0,\qquad H=H^T.
+\]
+For generic such choices the determinant is not identically zero. All its zeros are real. Indeed a nonreal zero and a nonzero null vector $v$ would give $v^*Dv=0$ by taking imaginary parts, and then $Dv=Hv=0$, contrary to regularity of the pencil.
+
+Thus every possible finite pole in $u$ is real, including the possible pole at zero. The bound removes them all. To pass back to the rational function field, write the original function as a reduced fraction of polynomials in all coordinates. If its denominator depended on $u$, the degrees and coprimality in $u$ would persist for generic specializations of the other variables by the nonvanishing of the leading coefficients and resultant. This contradicts the absence of finite poles. Repeat for every $i$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fixed}, (1) $\Rightarrow$ (2)]
+All the quotients in (1) are strictly proper. The sum of their residues is the fixed number $m=q_{n-1}(\one)$, where the subscript denotes homogeneous part. First suppose the support is connected. At $b=b(x)$ the denominator has derivative $k(x)\|x\|^2$ at $s=0$. Including cancelled poles with residue zero gives
+\begin{equation}\label{eq:bound}
+ 0\ \le\ R(x):=\frac{q(b(x))}{k(x)}\ \le\ m\|x\|^2 .
+\end{equation}
+By Lemma~\ref{lem:poles}, $R$ is a polynomial. Since $b(cx)=b(x)$ and $k(cx)=c^{-2}k(x)$, it is a quadratic form $x^TBx$, with $B\succeq0$. Thus $q$ and $\tr(B\adj M)$ agree at $b(x)$. Lemma~\ref{lem:dense} gives equality everywhere. The form $R$ also determines $B$ uniquely.
+
+For a component $C$ of a disconnected graph use $b_C(x)$ and $k_C(x)$ from its connected block, leaving the other coordinates $w$ free. Put $p_{\bar C}(w)=\det M_{\bar C,\bar C}(w)$, with empty determinant one. The same residue bound gives
+\[
+ 0\le \frac{q(b_C(x),w)}{k_C(x)p_{\bar C}(w)}\le m\|x\|^2 .
+\]
+For fixed generic $x$, vary just one coordinate of $w$, keeping the rest real and generic. The denominator is affine in that coordinate with nonzero slope. Its only root is real, hence removable by the bound. The remaining polynomial is bounded on the real line, so is constant. Repeating for each coordinate leaves a function of $x$ alone. Applying Lemma~\ref{lem:poles} with any generic fixed $w$ yields a unique quadratic form $x^TB_Cx$.
+
+Subtract $\tr(B\adj M)$ with these diagonal blocks. The remainder vanishes at $(b_C(x),w)$ for each component. The divisibility argument in Lemma~\ref{lem:dense}, with $w$ free, makes it divisible by each component determinant, hence by their product $p$. It has degree less than $n$, so it vanishes.
+\end{proof}
+
+\section{Lifting and the exact number of squares}
+\begin{proof}[Proof of Theorem~\ref{thm:lift}]
+For a monic real-rooted polynomial $P$ of degree $n$ and $Q$ of degree $n-1$ with positive leading coefficient, weak interlacing is equivalent to $Q/P$ having only simple real poles with positive residues after cancellation. For simple roots this follows by evaluating $Q/P'$ at successive roots of $P$, or by strict decrease of a positive sum of simple fractions between poles. Common factors may be removed or inserted without changing weak interlacing. In particular a root of multiplicity $d$ in $P$ forces at least $d-1$ copies in $Q$. We allow $Q=0$ separately.
+
+Choose linear coordinates on $L$ so that $X=M_y(z)=\diag z-A(y)$ with $A$ linear in $y$ and zero on the diagonal. For generic real $y$, all support edges are nonzero. Apply Theorem~\ref{thm:fixed} to $q_y(z)=h(M_y(z))$ for such $y$. We obtain $B(y)\succeq0$ with $\tr B(y)=h(I)$, the coefficient of $s^{n-1}$ in $h(X+sI)$. Every entry of $B(y)$ is therefore uniformly bounded. The converse construction for constant $B$ follows at once by diagonalizing $X$ and reading off the residues of $\tr(B(X+sI)^{-1})$.
+
+It remains to show that $B(y)$ is constant. For a nonempty set $S$ the coefficient of $\prod_{j\notin S} z_j$ in $q_y$ is
+\begin{equation}\label{eq:coeff}
+ \tr\big(B(y)_{S,S}\adj(-A(y)_{S,S})\big).
+\end{equation}
+Indeed, take the derivative in $u$ at zero of $\det(M_y+uB(y))$ and extract the coefficient before differentiating. For $S=\{i\}$ this makes $B_{ii}(y)$ a bounded polynomial, hence constant.
+
+Proceed by graph distance within each component. For vertices $i,j$ at distance $d>0$ take $S$ to be the vertices of a shortest path $P$ between them. It is induced. In \eqref{eq:coeff} all pairs except $\{i,j\}$ have smaller distance, and the endpoint cofactor is $\prod_{ab\in P} A_{ab}(y)$ by expansion along the path. Thus
+\[
+ 2 B_{ij}(y) \prod_{ab\in P} A_{ab}(y)
+\]
+is a polynomial. Every factor in the product is a real linear form. Boundedness forces cancellation of every factor with its full multiplicity, as seen along a transverse line through a generic point of its hyperplane. Hence $B_{ij}(y)$ is a bounded polynomial and constant. This proves the identity for generic $y$, hence for every $y$. Uniqueness follows by fixing one generic $y$.
+\end{proof}
+
+For the next application, return to a fixed $A$ with connected support. Write $F=tp-\tr(B\adj M)$ with $B\succeq0$. For $i\in[n]$ define the Rayleigh difference
+\[
+ \Delta_{ti}F=(\partial_t F)(\partial_i F)-F\partial_t\partial_i F .
+\]
+For square and Hermitian-square criteria for determinantal representations, see \cite{KPV,AV}. In this family even one of these differences determines the required rank.
+
+\begin{theorem}\label{thm:sos}
+For every $i$, the least number of real polynomial squares summing to $\Delta_{ti}F$ is $\rank B$. In fact, writing $v_i=\adj(M)e_i$, every such expression has summands $(a_j^T v_i)^2$ with $\sum_j a_ja_j^T=B$.
+\end{theorem}
+\begin{proof}
+Differentiating $q/p=\tr(BM^{-1})$ gives
+\[
+ \Delta_{ti}F=q\partial_i p-p\partial_i q=v_i^T B v_i.
+\]
+A Gram factorization gives the upper bound. Suppose the difference is $\sum_j g_j^2$. No $g_j$ has degree above $n-1$, since a sum of real squares cannot cancel its highest homogeneous part. Substituting $b(x)$ gives
+\[
+ \sum_j \left(\frac{g_j(b(x))}{k(x)x_i}\right)^2=x^TBx .
+\]
+Each quotient is bounded in absolute value by $\sqrt{\tr B}\|x\|$ on generic real $x$. Lemma~\ref{lem:poles} makes it a polynomial, homogeneous of degree one by scaling. Write it as $a_j^T x$. Therefore $B=\sum_j a_j a_j^T$, and Lemma~\ref{lem:dense} gives $g_j=a_j^T v_i$.
+\end{proof}
+
+\begin{corollary}\label{cor:herm}
+The polynomial $F$ is of the form $\det(\diag(t,z)-H)$ for a constant Hermitian matrix $H$ if and only if $\rank B\le2$. The corresponding real symmetric threshold is one.
+\end{corollary}
+\begin{proof}
+For any such determinant the two-by-two complementary minor identity makes $\Delta_{ti}F$ a squared modulus of a cofactor, a sum of at most two real squares (one in the real case). Apply Theorem~\ref{thm:sos}. Conversely, write $B=aa^T+bb^T$ and border $A$ by the column $a+\mathrm{i}b$, its conjugate transpose, and a zero diagonal entry. Expansion of the bordered determinant gives $F$ by symmetry of $\adj M$. Take $b=0$ for rank at most one.
+\end{proof}
+
+\section{Stable extensions of the forest identities}\label{sec:graph}
+Let $G$ be a finite simple graph with positive edge weights $a_e$ and vertex variables $w_v$. Set
+\[
+ m_G(w)=\sum_{D\text{ matching}}\ \prod_{e\in D}(-a_e^2)
+                    \prod_{v\notin V(D)} w_v,\qquad m_\varnothing=1 .
+\]
+Write $\nabla_{S,h}=\prod_{i\in S}(T_{i,h_i}-1)$, where $T_{i,h_i}$ adds $h_i$ to $w_i$. Consider the identities
+\begin{equation}\label{eq:fd}
+ \nabla_{S,h} F=\left(\prod_{i\in S} h_i\right)m_{G-S}
+ \quad\text{whenever }G-S\text{ is a forest}.
+\end{equation}
+We allow $S=\varnothing$ and keep surviving variables unchanged. These are the normalized differences on p.~111 of \cite{SAC} for $a_e=\sqrt{E_e}$ and $\lambda>0$, on taking signed unary increments with the indicated masses. For actual Euler characteristics the statements below about stable polynomials require an extra hypothesis, specified after the proof.
+
+Suppose $T=G-r$ is a forest. Denote its weighted adjacency matrix by $A$, set $z=w|_T$, $t=w_r$, and let $b_i=a_{ri}$ for neighbors of $r$ and $b_i=0$ otherwise. For each component $U$ of $T$ put $N_U=U\cap N_G(r)$. If $i,j\in N_U$ are distinct, let $P_{ij}$ be their path in $T$, and let $C_{ij}$ be the cycle it makes with $r$. Write $a(C)=\prod_{e\in C}a_e$. A correlation matrix here means a real positive semidefinite matrix with diagonal one.
+
+\begin{theorem}\label{thm:graph}
+The real stable polynomials satisfying \eqref{eq:fd} for all real increments are precisely
+\begin{equation}\label{eq:cycles}
+ F=m_G-2\sum_U\ \sum_{\{i,j\}\subseteq N_U}
+     c_{ij}\,a(C_{ij})\,m_{G-V(C_{ij})},
+\end{equation}
+with one arbitrary correlation matrix $(c_{ij})_{i,j\in N_U}$ per nonempty $N_U$. The parameters are unique. In particular, multiaffinity and the cycle expansion follow from the assumptions.
+\end{theorem}
+
+\begin{proof}
+The case $T=\varnothing$ is immediate from $S=\varnothing$. Otherwise let $n=|T|$. Using $S=\{r\}$ gives $F=t p-q$ where $p=m_T=\det(\diag z-A)$. The determinant identity follows from the absence of cycles of length at least three in a forest. Taking $S=V(T)$ gives
+$\nabla_{V(T),h}q=0$. Equivalently no monomial of $q$ involves all $n$ variables, by taking the coefficient of $\prod h_i$.
+
+We justify the degree bound needed for Theorem~\ref{thm:fixed}. Since $F$ is stable, $q/p$ has nonpositive imaginary part on $\HH^n$. Keep all variables except $z_i$ real and generic by taking limits from above. The denominator is affine with nonzero real slope $p_i=\partial_i p$. The univariate rational function can grow at most linearly at infinity, since a higher power takes imaginary parts of both signs along upper half-plane rays. Thus $\deg_i q\le2$. For $r_i=[z_i^2]q$ the same test gives
+\[
+                  r_i p_i\le0
+\]
+on the whole real space by continuity. In any other variable $z_j$, $p_i$ is generically affine with nonzero slope, and $r_i$ has degree at most two. The sign condition rules out a cubic product, then forces $r_i$ to vanish at the real root of $p_i$. Thus $r_i/p_i$ is independent of $z_j$, for every $j\ne i$, and so is constant. This constant is zero since $p_i$ has leading monomial $\prod_{j\ne i}z_j$ and $q$ has no full-support monomial. It follows that $q$ is multiaffine of total degree at most $n-1$.
+
+By Theorem~\ref{thm:fixed} we have $q=\tr(B\adj M)$ with $M=\diag z-A$. Taking $S=V(T)\setminus\{i\}$ leaves just $r,i$ and gives $B_{ii}=b_i^2$ by coefficient comparison. Zero diagonal entries force zero rows by positivity. Within each component, division by $b_i b_j$ on the remaining entries gives a correlation matrix.
+
+The diagonal cofactors give the terms matching $r$ to one neighbor. For distinct $i,j$ in one component,
+\[
+ (\adj M)_{ij}=\left(\prod_{e\in P_{ij}}a_e\right)m_{T-V(P_{ij})}.
+\]
+Indeed the off-diagonal minor forces the unique path from one endpoint to the other, leaving fixed points and transpositions off the path. Equivalently, extract the coefficient of a formal directed entry $-u$ from $j$ to $i$ in the determinant. The cycle closing the path contributes $-u\prod_{e\in P_{ij}}a_e$. This proves \eqref{eq:cycles}, including its sign.
+
+Conversely the indicated matrices give a block positive semidefinite $B$ by scaling, hence stability. Each allowed $S$ meets every cycle, so the corresponding differences kill all correction terms. Differencing $m_G$ keeps precisely the matchings avoiding $S$, proving \eqref{eq:fd}. Uniqueness follows from Theorem~\ref{thm:fixed}.
+\end{proof}
+
+\paragraph{What the extra hypothesis means.}
+Fix seams and a choice of one signed unit-mass unary direction at each vertex. Let $F(w)$ be the normalized Euler characteristic along their real multiples, with coordinates equal to adjusted widths. If $F$ is a polynomial and every restriction $s\mapsto F(u+sv)$, $u\in\R^{V(G)}$, $v>0$, is nonzero and real-rooted, then $F$ is real stable. Indeed a zero in the product upper half-plane gives a nonreal root at $s=\mathrm{i}$ on such a line. The converse follows by conjugation. The forest theorem in \cite{SAC} provides no such assertion for all these cyclic graphs. Theorem~\ref{thm:graph} gives an exact test for candidates satisfying the differences.
+
+\paragraph{Reading off a correction.}
+For an induced cycle $C=C_{ij}$, take unit differences at all vertices outside $C$. In $F-m_G$ this kills every other correction, since no other cycle is contained in $C$. The result is the constant $-2c_{ij}a(C)$. Even without stability, the differences outside an induced cycle applied to $F-m_G$ are independent of the variables on that cycle by \eqref{eq:fd}, since deleting one more vertex leaves a forest. Constancy in the other variables requires separate justification.
+
+\begin{example}[Three paths]\label{ex:theta}
+Consider $k$ internally disjoint paths between two terminals, with distinct first edges and no other edges. The matrix in Theorem~\ref{thm:graph} has order $k$. For $k=2$ one recovers the interval $|\delta|\le2a(C)$ for a constant correction $\delta$ on a single cycle \cite{H}. For $k=3$ the pairwise tests $|c_{ij}|\le1$ must be supplemented by
+\[
+ 1+2c_{12}c_{23}c_{13}\ \ge\ c_{12}^2+c_{23}^2+c_{13}^2 .
+\]
+For unit weights on $K_{2,3}$ take $c_{ij}=-3/4$ for all distinct pairs. The eigenvalues are $7/4,7/4,-1/2$. Each single-cycle correction is $3/2$, strictly inside its allowed interval.
+
+Setting all five variables equal to $s$ gives
+\[
+        s^5-6s^3+\tfrac{21}{2}s=s\big((s^2-3)^2+\tfrac32\big).
+\]
+Four roots are nonreal. In contrast, the identity correlation matrix gives the stable matching polynomial, but its rank three excludes a scalar Hermitian representation by Corollary~\ref{cor:herm}. For $k\ge2$, equal off-diagonal parameters $c$ are allowed exactly for $-1/(k-1)\le c\le1$, by diagonalizing $(1-c)I+c\one\one^T$.
+\end{example}
+
+\section{Bounds from inertia alone}\label{sec:inertia}
+We now use only the statements in \cite[Definitions 11.2 and 11.5, Theorem 13.17 and p.~111]{SAC} for an individual simple cycle $C$ with $\lambda>0$. Put $E_e=a_e^2$ and $F=\chi/\lambda$. A single vertex deletion breaks the cycle, so $F=m_C+\delta$ for a constant $\delta$ independent of all unary data. No stability or polynomial hypothesis is needed for this step.
+
+Here is the precise sign rule we use. Color the vertices positive or negative. For each edge internal to a color class choose an admissible pair of endpoint allowances as in \cite[Definition 11.2]{SAC}, and sum their contributions at each vertex to get $d_v$. If positive vertices have $w_v\ge d_v$ and negative vertices have $w_v\le-d_v$, both inertia bounds force concentration in degree equal to the number $\nu$ of negative vertices. Thus $(-1)^\nu F\ge0$. The allowances need not be minimal, and we do not identify their products with edge energies.
+
+\begin{proposition}\label{prop:bounds}
+Label the vertices consecutively around the cycle.
+\begin{enumerate}
+\item For $C_{2k+1}$ let $P_i$ be the product of energies in the unique perfect matching of $C-i$. If $(u_1,u_2)$ is an allowance for $12$, then
+\[
+                  |\delta|\le u_1P_1+u_2P_2 .
+\]
+\item For $C_{2k}$, $k\ge2$, let $P,Q$ be the products of energies in its two perfect matchings. Let $P_{ij}$ be the product for the perfect matching left after removing adjacent vertices $i,j$. Given allowances $(u_1,u_2)$ for $12$ and $(v_2,v_3)$ for $23$,
+\[
+ 0\le P+Q+(-1)^k\delta
+     \le (u_2+v_2)(u_1P_{12}+v_3P_{23}) .
+\]
+The middle expression equals $\ell H^k_{\rm arith}/\lambda$ at zero widths.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+In the odd case color vertices $1,2$ positive and alternate along the complementary path. There are $k$ negative vertices. Set widths $u_1,u_2$ at $1,2$ and all others zero. The only surviving matchings leave one of $1,2$ uncovered. The sign rule gives $u_1P_1+u_2P_2+(-1)^k\delta\ge0$. Reverse all colors and negate the widths. The matching sum changes sign, the correction stays fixed and $\nu$ becomes $k+1$. This proves the other inequality, recovering \cite[Proposition 7.1]{H} for the triangle.
+
+In the even case alternating colors at zero widths give the lower bound and the length statement. Now color $1,2,3$ positive, alternating on the rest starting with $4$ negative. There are $k-1$ negative vertices. Take the three widths $u_1,u_2+v_2,v_3$, all others zero. Besides perfect matchings, the only surviving terms leave $1,2$ or $2,3$ uncovered, since deleting $1,3$ isolates $2$. These extra terms contribute $(-1)^{k-1}(u_2+v_2)(u_1P_{12}+v_3P_{23})$. The sign rule gives the upper bound.
+\end{proof}
+
+The estimates hold for every cyclic relabeling and admissible choice. For instance, on a unit-energy square the zero-width normalized middle length satisfies
+$0\le2+\delta\le(u_2+v_2)(u_1+v_3)$. These bounds leave the actual arithmetic cycle value undetermined.
+
+\section{Reconstruction with two terminal vertices}\label{sec:reconstruct}
+Here is an application of the deletion identities before any polynomiality assumption. In addition to the inputs of Section~\ref{sec:inertia}, we use numerical inertia for diagrams with effective unary cuts on distinct inactive axes, as proved on pp.~109--110 of \cite{SAC}. In the notation there, only the set $S$ of cut axes is used, with $U=V=\varnothing$. The alternating length of the resulting diagram is the mixed difference, by additivity for each cone. In particular, the sign rule holds in the remaining active variables with their original adjusted widths.
+
+Take the complete bipartite graph $K_{2,k}$, $k\ge2$. Give the terminals widths $u,v$ and the $k$ branch vertices widths $x=(x_1,\ldots,x_k)$. Write $A_i,B_i>0$ for the \emph{energies} of the edges from the two terminals to $i$. Fix the seams and vary widths by signed multiples of fixed effective unit-mass unary increments. Assume the frame hypotheses of \cite[Theorem 13.17]{SAC}, with $\lambda>0$, and write $F=\chi/\lambda$. Let $x^{ij}$ be $x$ with coordinates $i,j$ replaced by zero. Define
+\[
+ h_{ij}(x_{\widehat{ij}})=F(0,0,x^{ij}),\qquad
+ L_{ij}=A_iB_j+A_jB_i,\qquad d_{ij}=\sqrt{A_iB_iA_jB_j}.
+\]
+For the four-cycle on the terminals and $i,j$, write $U_{ij}$ for any one of the upper bounds in Proposition~\ref{prop:bounds}(2).
+
+\begin{theorem}\label{thm:recon}
+For every choice of widths,
+\begin{equation}\label{eq:recon}
+ F(u,v,x)=uv\prod_i x_i-\sum_i(vA_i+uB_i)\prod_{\ell\ne i}x_\ell
+                        +\sum_{i<j}h_{ij}(x_{\widehat{ij}}).
+\end{equation}
+If the surviving $x_\ell$ are positive, $h_{ij}$ is the normalized degree-two length at $(0,0,x^{ij})$. For every bounded axis-parallel box $R=\prod_{\ell\ne i,j}[a_\ell,b_\ell]$,
+\begin{equation}\label{eq:box}
+ 0\le \nabla_R h_{ij}\le U_{ij}\operatorname{vol}(R),
+\end{equation}
+where $\nabla_R$ takes upper minus lower endpoint in each variable. In particular for $k>2$ there is a measurable density $0\le f_{ij}\le U_{ij}$ almost everywhere with
+\[
+ h_{ij}(x_{\widehat{ij}})=\int_0^{x_{\ell_1}}\!\cdots\!\int_0^{x_{\ell_{k-2}}}
+                  f_{ij}(s)\,ds ,
+\]
+using oriented intervals on the remaining axes. For $k=2$ the box is a point of volume one and the density is simply the constant $h_{12}$.
+\end{theorem}
+\begin{proof}
+Deleting either terminal leaves a tree. Equation~\eqref{eq:fd} therefore makes $F-m_G$ independent of both terminal widths. The terms in $m_G$ containing a terminal variable are exactly the first two terms of \eqref{eq:recon}. It remains to analyze $H(x)=F(0,0,x)$.
+
+If $z$ of the $k$ branch widths vanish, count the nonpositive branches in lower inertia and the nonnegative ones in upper inertia. These sets are independent. Their sizes sum to $k+z$, while the total number of axes is $k+2$. Thus $H$ vanishes for $z\ge3$. For $z=2$ and the other widths positive, only degree two contributes.
+
+Expand $H$ from the origin by the identity $\prod_\ell T_{\ell,x_\ell}=\prod_\ell(1+(T_{\ell,x_\ell}-1))$. Terms with at most $k-3$ differences vanish by the preceding paragraph. For at least $k-1$ differences, the surviving graph is a forest and its matching polynomial at zero is zero: two terminals and at most one branch have no perfect matching. With exactly $k-2$ differences only the all-upper corner survives. This gives precisely the sum of $h_{ij}$ in \eqref{eq:recon}.
+
+For a box of positive volume, take differences over $R$ in all branches other than $i,j$ and divide by its volume. Keep the four remaining widths free. Taking one further difference breaks the four-cycle, so \eqref{eq:fd} makes this normalized function $m_{C_4}+\delta_R$ for some constant in the active variables. The cut diagram has the sign rule stated above. The even-cycle argument of Proposition~\ref{prop:bounds} applies verbatim and gives \eqref{eq:box} at four zero widths. A zero side gives zero difference.
+
+For completeness, give each half-open box the mass $\nabla_R h_{ij}$. Telescoping makes this assignment finitely additive on grids. By \eqref{eq:box}, integration of rectangular step functions is well defined by common refinement and bounded by $U_{ij}$ times their $L^1$ norm. Extend by density to $L^1$ and use $L^1$ duality to obtain $f_{ij}$ with the stated bounds. Finally $h_{ij}$ vanishes when any remaining coordinate is zero, so the oriented box difference from the origin equals its value.
+\end{proof}
+
+\paragraph{A finite test.}
+Choose positive $b_1,\ldots,b_k$ and form a matrix with diagonal one and
+\[
+ c_{ij}(b)=\frac{L_{ij}-h_{ij}(b_{\widehat{ij}})/\prod_{\ell\ne i,j}b_\ell}{2d_{ij}} .
+\]
+Use \eqref{eq:recon} to interpolate in the branch variables at the corners of $\prod[0,b_i]$, keeping the terminal dependence exact. Each $h_{ij}$ contributes only at its all-upper corner in the surviving variables, so the multiaffine interpolant is exactly \eqref{eq:cycles} with matrix $C(b)$. Theorem~\ref{thm:graph} gives a test from $\binom{k}{2}$ normalized lengths and the given energies: this interpolant is real stable if and only if $C(b)\succeq0$. One box tests only its interpolant. The full function is a real stable polynomial precisely when all the densities are almost everywhere constant and the resulting correlation matrix is positive semidefinite. Necessity follows from \eqref{eq:cycles} by setting the two branch widths to zero, and sufficiency follows from \eqref{eq:recon}.
+
+For illustration, take $k=3$ and all energies and $b_i$ equal to one. Then $c_{ij}=1-h_{ij}/2$. Fixing $h_{12}=h_{13}=7/2$ forces $1/8\le c_{23}\le1$ by the three-path test, or $0\le h_{23}\le7/4$. These are hypothetical data. We do not assert that a frame attains them.
+
+\paragraph{Scope and verification.}
+Sections 1--4 are independent of the arithmetic preprints. Sections 5--6 use the inputs cited there. The code checks finite identities with exact arithmetic. This AI-assisted draft awaits independent proof and priority checks.
+
+\begin{thebibliography}{9}
+\bibitem{AV} A. Al Ahmadieh and C. Vinzant.
+\emph{Determinantal representations and the image of the principal minor map}.
+\href{https://arxiv.org/abs/2205.05267}{arXiv:2205.05267} (2022), Theorem 5.6.
+\bibitem{H} J. Helminen.
+\emph{Cycle Traces and Hyperbolicity on Products of Curves, with Applications to Synthetic Arithmetic Riemann--Roch}.
+\href{https://hexagonmath.org/pdf/2612.10132v1}{Hexagon 2612.10132v1} (28 December 2026), Sections 6--7.
+\bibitem{KPV} M. Kummer, D. Plaumann and C. Vinzant.
+\emph{Hyperbolic polynomials, interlacers, and sums of squares}.
+\href{https://arxiv.org/abs/1212.6696}{arXiv:1212.6696v2} (2013), Proposition 4.1 and Examples 6.1--6.2.
+\bibitem{SAC} OpenAI.
+\emph{Synthetic arithmetic cohomology I. Construction and Riemann--Roch}.
+\href{https://github.com/openai/math/blob/main/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/paper.pdf}{Research manuscript} (25 December 2026), pp.~67--68 and 108--112.
+\end{thebibliography}
+\end{document}

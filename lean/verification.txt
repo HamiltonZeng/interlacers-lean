@@ -1,0 +1,178 @@
+$ lean --version
+Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+$ lake --version
+Lake version 5.0.0-src+6be762c (Lean version 4.37.1)
+$ lake exe cache get Mathlib.Algebra.MvPolynomial.Basic Mathlib.Algebra.MvPolynomial.Degrees Mathlib.Algebra.MvPolynomial.Funext Mathlib.Algebra.Polynomial.Derivative Mathlib.Algebra.Polynomial.Roots Mathlib.Algebra.Polynomial.Splits Mathlib.Analysis.Complex.Polynomial.Basic Mathlib.Analysis.Matrix.Order Mathlib.Analysis.Matrix.PosDef Mathlib.Analysis.Matrix.Spectrum Mathlib.Basic.Real.Basic Mathlib.Data.Finset.Piecewise Mathlib.Data.Fintype.Basic Mathlib.LinearAlgebra.Lagrange Mathlib.LinearAlgebra.Matrix.Adjugate Mathlib.LinearAlgebra.Matrix.Rank Mathlib.LinearAlgebra.Matrix.Symmetric Mathlib.LinearAlgebra.Matrix.ToLinearEquiv Mathlib.LinearAlgebra.Matrix.Trace Mathlib.Tactic.FieldSimp Mathlib.Tactic.Linarith Mathlib.Tactic.NormNum Mathlib.Tactic.Ring Mathlib.Topology.Algebra.MvPolynomial Mathlib.Topology.Algebra.Polynomial Mathlib.Topology.Instances.Real.Lemmas
+$ lake build
+Build completed successfully (6461 jobs).
+$ lake env leanchecker -v SAC
+replaying SAC
+replaying SAC.SliceExtend
+replaying SAC.RayleighF
+replaying SAC.UnivarSOS
+replaying SAC.ChartData
+replaying SAC.PSD
+replaying SAC.GramUnique
+replaying SAC.ChartDense
+replaying SAC.Pencil
+replaying SAC.ChartRank
+replaying SAC.PathMix
+replaying SAC.Theta
+replaying SAC.Gram
+replaying SAC.Connected
+replaying SAC.Rank
+replaying SAC.Theorem31
+replaying SAC.MultiSOS
+replaying SAC.KernelAdj
+replaying SAC.CofSupport
+replaying SAC.Radial
+replaying SAC.Interpolation
+replaying SAC.TreeSplit
+replaying SAC.GeneralSlice
+replaying SAC.Box
+replaying SAC.SignBox
+replaying SAC.MultiPoles
+replaying SAC.ExtraVar
+replaying SAC.Rayleigh
+replaying SAC.PencilData
+replaying SAC.Delta
+replaying SAC.TreeIdentity
+replaying SAC.Poles
+SAC.connected_pole_removal {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (hA : A.IsSymm)
+  (hc : ∀ (a b : Fin n), Relation.ReflTransGen (fun u v => A v u ≠ 0) a b) (i : Fin n) (P : MvPolynomial (Fin n) ℝ)
+  (e : Fin n → ℕ) (d : ℕ) (g : (Fin n → ℝ) → ℝ) (hg : Continuous g) {s : Set (Fin n → ℝ)} (hs : Dense s)
+  (hb :
+    ∀ x ∈ s,
+      |(MvPolynomial.eval x) P| ≤ g x * |(MvPolynomial.eval x) ((∏ k, MvPolynomial.X k ^ e k) * SAC.treeW A i ^ d)|) :
+  (∏ k, MvPolynomial.X k ^ e k) * SAC.treeW A i ^ d ∣ P
+SAC.theorem_3_1 {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (hA : A.IsSymm)
+  (hc : ∀ (a b : Fin n), Relation.ReflTransGen (fun u v => A v u ≠ 0) a b) (i : Fin n) (B : Matrix (Fin n) (Fin n) ℝ)
+  (hB : B.PosSemidef) :
+  (∃ g, SAC.IsRayleighSOS A B i g) ∧
+    ∀ (m : ℕ) (g : Fin m → Polynomial (MvPolynomial (Fin n) ℝ)),
+      SAC.IsRayleighSOS A B i g →
+        ∃ R,
+          B = R.transpose * R ∧
+            B.rank ≤ m ∧ ∀ (j : Fin m), g j = Polynomial.C (∑ k, MvPolynomial.C (R j k) * SAC.cofV A i k)
+SAC.rayleigh_sos_length {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (hA : A.IsSymm)
+  (hc : ∀ (a b : Fin n), Relation.ReflTransGen (fun u v => A v u ≠ 0) a b) (i : Fin n) (B : Matrix (Fin n) (Fin n) ℝ)
+  (hB : B.PosSemidef) : IsLeast {m | ∃ g, SAC.IsRayleighSOS A B i g} B.rank
+'SAC.mvPolynomial_eq_zero_of_eval_eq_zero_on_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.exists_mvPolynomial_eval_eq_piecewise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.exists_mvPolynomial_eval_eq_on_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.mvPolynomial_denominator_removal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.eval_cofV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.eval_coordT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.eval_treeW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.kernelB_coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.kernelB_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.chart_sos_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.chart_sos_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.cofV_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.connected_slices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.connected_cof_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.connected_pole_removal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.rayDelta_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.extra_variable_elim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.dvd_of_splits_of_abs_eval_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.bounded_slice_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.gram_rank_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.symmetric_eq_gram_and_rank_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.gram_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.generic_slice_divisibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.kernel_adj_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.kernel_adj_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.multivariate_pole_removal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.multivariate_pole_removal_slice_power_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.multivariate_pole_removal_monomial_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.multivariate_pole_removal_monomial_mul_pencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.multi_sos_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.psd_gram_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.sign_type_masses_iff_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.planar_phase_rows_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.gram_det3_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.no_three_orthonormal_in_R2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.pencil_splits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.pencil_splits_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.kernel_pencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.dense_eval_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.abs_eval_le_of_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.degree_eq_zero_of_abs_eval_le_forall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.degree_eq_zero_of_abs_eval_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.polynomial_sos_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.gram_quadraticForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.eq_of_quadraticForm_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.eq_transpose_mul_self_of_quadraticForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.rank_le_of_quadraticForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.eq_transpose_mul_self_and_rank_le_of_quadraticForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.adjugate_add_single_col' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.adjugate_add_single_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.adj_update_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.rayleigh_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.rayleighF_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.sign_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.eval_slicePoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.affine_slice_three_point_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.extend_affine_slices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.theorem_3_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.rayleigh_sos_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.Q_eq_sq_add_Q2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.mul_Q2_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.Q2_nonneg_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.Q_nonneg_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.Q_three_path_nonneg_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.Q_all_neg_three_fourths_ones_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.Q_all_neg_three_fourths_ones_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.not_Q_all_neg_three_fourths_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.quintic_real_root_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.kernel_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.tree_slice_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.tree_split_of_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.eq_zero_of_sum_sq_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.X_sub_C_dvd_of_dvd_sum_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.cancel_linear_factor_sos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.cancel_const_sos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.sos_cancel_splits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.coeff_sq_two_mul_of_natDegree_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.natDegree_le_pred_of_coeff_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.coeff_finset_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.natDegree_le_one_of_sum_sq_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAC.univar_sos_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK: 81 exported theorem/lemma declarations in 31 source modules
+No unlisted axioms in those declarations. Kernel replay covered SAC modules only.
+SHA256
+8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205 lean-toolchain
+4473fa2c7b0e84583b57460000c2bee1f98e2a39f2b1a35ca97b0876b9d74e7a lakefile.toml
+59956489ecaa608aefc8c3aa8b992ad54c9c3aa14574917caf72fb1e9031f6d1 lake-manifest.json
+91a11009e5dceeec483a4264e1637df9067eb57421ef8ecf0cbf74cbd186c8c7 SAC.lean
+c65fe48426241d74f830bc9b4713fa89203b37d01a055723c11d64dbb60651a1 SAC/Box.lean
+5664a5a59c0a531ad0687220742aeafd92f615571006a6c2b298aee81b8af4c4 SAC/ChartData.lean
+ea380c2e28c5765ee60626bed1ed76578024319e167a33c279b9e53c6600b7a9 SAC/ChartDense.lean
+d2e4b9b87c305eff6e2198a928825de986f8e47e7bdb056ac477dd21ceecda8e SAC/ChartRank.lean
+238cf90313e550851ed6ed7c3a568e5cf0b4b4bd4a8327413c7b04b500b6350f SAC/CofSupport.lean
+0dd50ce0936d43354f2c7a545437a371cbb5096892e81ca452d127ed0713d36f SAC/Connected.lean
+455bbb44a0b9fc66c1c5f25af1d80185e743d494e0a523198fdac31312a604e0 SAC/Delta.lean
+d04aa47d1c84992eddc3dac82869d9cc7ebb643d9d8dbf35b06a35bc3af2b258 SAC/ExtraVar.lean
+619c1b02984228d82fc48b39d0c0606face5138b4ca5415f5eb92f7127038572 SAC/GeneralSlice.lean
+3d14eb282e0ee72ebc6c211c07247f3a7d3115c6b6a97fbf016fe40a730971ea SAC/Gram.lean
+ea02f44effa37589c333791d66618aa79d761621a6708341dbf4e7d3918e2a64 SAC/GramUnique.lean
+49bb1da9bec10cf63c1384b2a0401970f2b96bb20b72c1da93910fb576004d1d SAC/Interpolation.lean
+79e5a95c695851b73a404e8ddf2fbdade893a893eb17e4b7b6561e7d308643a1 SAC/KernelAdj.lean
+e2015e35eb0a675f025f78fc2d412edaff00aa230cbdb745a693e05ae1d93d44 SAC/MultiPoles.lean
+18620d2df568e8debcace24911a513a7a5684357ae51e85f4198b5ef350a2d58 SAC/MultiSOS.lean
+37fa74fef1822e9dfb9273fb27543a3e7ea16ac278344d7b6a530137de2d6cfb SAC/PSD.lean
+560e961693a277acb0d5afa8a1753d96ed83d5a524c69d44d934fbdd8bd41ddb SAC/PathMix.lean
+9af3ef9d62cf70e19c4157fd490da3a84fa846c5271acd52df2e4c1a765fb5e5 SAC/Pencil.lean
+f09a80490e6b5d75275ee1d8dd276d4107464cd921eafa7016005bb1a6c5c3e0 SAC/PencilData.lean
+21bedf11cc7970ed5a96adafac865266edafb371a39c098549ff049b33da7140 SAC/Poles.lean
+13ca3057b38a800fd88e6522637740e3e3d151b5adf9e2d806f768d83b2b28c1 SAC/Radial.lean
+f112438cc2fd6deb89107a043a46abe4687cfcce2bf478136b151492120c6830 SAC/Rank.lean
+d1c022afd96184b53e7a5af3aa077af9fd3d17c7a7079516b4e7c4833fa8092d SAC/Rayleigh.lean
+c4c35c95c1031f6213b522c8c05954eb084a0f54def05ee44d78ebcf1156a619 SAC/RayleighF.lean
+27d3203655ef96e493b13905c907b32eb896b31570b7a57244de9c18f5cba219 SAC/SignBox.lean
+69f0eec510efb81ef6ab06feae438f557e62a41223616b8a553d67afae8b216f SAC/SliceExtend.lean
+b9fb1a54c547d8a7dadad62deea054f7f7bf70ba252cd38649c39949af11fc58 SAC/Theorem31.lean
+8fa6e43aca4db3a73c75fd6888f377a2e95c5639bdbafbc2dc1eb9cc7a0a97c4 SAC/Theta.lean
+0f49e1d6f0d0953a54fa57542d338fcbaabceea8f6e8970461e4391a154be166 SAC/TreeIdentity.lean
+7b90bba1bb05789f0b3c9aa9095c3246a7052616754ddd79cba241168d2b7100 SAC/TreeSplit.lean
+1445790f429dc058f49813f546f690eeaa09529c5ea26c217956acc7470ab879 SAC/UnivarSOS.lean

@@ -1,0 +1,9 @@
+K2,4 designated bonds: 93 bases, 32 old, 8649 ordered basis pairs passed exchange. Fourth zero forced.
+(2, 2, 2)  bonds=11, Schur=1/4, rank=4, HPP=True
+(2, 2, 2, 2)  bonds=20, Schur=0, rank=4, HPP=True
+(2, 2, 2, 2, 2)  bonds=37, Schur=-1/4, rank=6, HPP=False
+(2, 3, 5)  bonds=44, Schur=1/60, rank=8, HPP=True
+(2, 3, 6)  bonds=55, Schur=0, rank=8, HPP=True
+(2, 3, 7)  bonds=67, Schur=-1/84, rank=10, HPP=False
+130 tuples: negative=40, zero=9, positive=81.
+All cut constraints, uniqueness, inertia and rank checks passed.
