@@ -215,7 +215,16 @@ def verify_compression(columns, factor):
         mixed = h * sp.diff(p, z) - p * sp.diff(h, z)
         assert sp.expand(mixed - (v.T * factor * factor.T * v)[0]) == 0
         assert compressed.diff(z).rank() == s
-    print(f"r={r}, s={s}, variables={len(variables)}, dimension={d}, multiplier degree={d-r}")
+    coefficients = [compressed.diff(z) for z in variables]
+    for mask in range(1 << columns.cols):
+        indices = [i for i in range(columns.cols) if mask & (1 << i)]
+        selected = columns.extract(range(r), indices)
+        t = selected.rank()
+        j = t + s - selected.row_join(factor).rank()
+        block = sum((coefficients[i] for i in indices), sp.zeros(d))
+        assert block.rank() == t * s - comb(j, 2)
+    print(f"r={r}, s={s}, variables={len(variables)}, dimension={d}, "
+          f"multiplier degree={d-r}, subsets={1 << columns.cols}")
 
 
 def size_checks():

@@ -1,0 +1,14 @@
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Revision/Bond.lean 7e554cf35c26fce90dea3ed3539959a8e97e315ab3122df1466e9ccada9a4e73
+'Bond.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bond.unit_bond' depends on axioms: [propext]
+'Bond.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bond.k4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Revision/Subdivision.lean 3008646ae083d9758846df9e1136fe22ea9a4d7bff8a1d2037e2e3b820181f8c
+'Revision.row_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.form_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+Revision/Gram.lean ee0569342148fb455336d278992f45341993657f2f3409e0d812a842e6111144
+'Revision.gram_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.dimension_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 3 Lean files and 9 selected axiom reports. Scope is limited to the stated lemmas.

@@ -478,10 +478,17 @@ In the given coordinates the compressed operator on $\Sym_2$ is $S\mapsto(XS+SX)
 \end{example}
 
 \begin{corollary}\label{cor:local}
-Every representation \eqref{eq:mult} has $\rank A_e\ge s$ and $\deg_{z_e}q\ge s-1$ for each nonloop $e$. Both bounds are attained simultaneously by the minimum-order pencil. In particular the least $k\ge0$ allowing $q=p^k$ is $s-1$.
+For a set $F$ of old indices let $U_F=\operatorname{span}\{u_e:e\in F\}$, $t=\dim U_F$, and $j=\dim(U_F\cap\operatorname{im} V)$. Write $\deg_F$ for total degree in the variables indexed by $F$. Every representation \eqref{eq:mult} satisfies
+\[
+ \rank\Bigl(\sum_{e\in F} A_e\Bigr)\ge ts-\binom{j}{2},\qquad
+ \deg_F q\ge t(s-1)-\binom{j}{2}.
+\]
+The minimum-order pencil attains equality for every $F$ simultaneously. In particular, $\deg_{z_e}q\ge s-1$ for every nonloop $e$, and the least $k\ge0$ allowing $q=p^k$ is $s-1$.
 \end{corollary}
 \begin{proof}
-In the compression, the form of $C_e$ on $Y=SV$ is $\|V^TSu_e\|^2$. As $S$ varies over the symmetric matrices, $Su_e$ runs through $\R^r$ (prescribe the first column in an orthonormal basis starting with $u_e/\|u_e\|$). Thus $\rank C_e=s$ and compression gives the rank bound. At $w=0$ the degree of $\det N$ in $z_e$ is exactly $\rank A_e$, by restricting to $N(\one)+tA_e$ for the lower bound and expanding in an eigenbasis of $A_e$ for the upper bound. Now $\det N=qp$ and $\deg_{z_e}p=1$. The repeated-block construction attains the stated power.
+On $Y=SV$ the compressed quadratic form for $F$ is $\sum_{e\in F}\|V^TSu_e\|^2$. Its kernel consists exactly of the $Y$ for which the bilinear form $(x,y)\mapsto x^TSy$ vanishes on $U_F\times\operatorname{im}V$. This restriction depends only on $Y$. Its image consists of all bilinear forms on that product symmetric on the common subspace. Indeed, extend a basis of the intersection separately to bases of the two spaces, then complete their union to a basis of $\R^r$. The prescribed rectangular block and its transpose agree on their overlap, and all unspecified entries may be set to zero. Thus the rank is $ts-\binom j2$. Theorem~\ref{thm:size} transfers the lower bound to every admissible pencil.
+
+For $N$ as above, $\deg_F\det N$ equals the rank of $\sum_{e\in F}A_e$. The common kernel of these positive semidefinite coefficients gives the upper bound in an adapted basis. Substitution $z=\one+\lambda\one_F$ attains it since $N(\one)=I_d$. Likewise $\deg_F p=t$. Degrees in $F$ add in $\det N=qp$, proving the second bound. Taking a nonloop singleton gives $k\ge s-1$ for a pure power, and the repeated-block construction attains it.
 \end{proof}
 
 For a connected graph as in Theorem~\ref{thm:theta} with HPP, put $r=|V(G)|-1$. The minimum orders are $\binom{r+1}{2}$ in the strict case and $\binom{r+1}{2}-1$ at equality, by the two possible ranks in that theorem. The restriction that $q$ be independent of $w$ is used to force the new coefficient to have rank one.
@@ -496,13 +503,16 @@ On the kernel locus $W_i=T x_i k$, so $T v_i(\beta(x))=W_i(x)x$. The formal vers
 
 The declaration \texttt{SAC.theorem\_3\_1} takes real symmetric $A$ with connected support, an index $i$, and positive semidefinite $B$. Each square root is a polynomial in $t$ with coefficients in $\R[z]$. The proof differentiates formally in $t$ and in a shift of $z_i$, eliminates any $t$ dependence of the summands, and proves their identities in the polynomial ring. The declaration \texttt{SAC.rayleigh\_sos\_length} expresses the minimum using \texttt{IsLeast}. The coefficient identity \texttt{SAC.gram\_coefficients} computes the monomial Gram entries from a factorization. Passing from an abstract positive semidefinite Gram matrix to a sum of squares uses the ordinary Gram factorization.
 
-The interlacer, matroid and minimum-order results are paper proofs. The original exact checks cover 130 multisets of path lengths and basis exchange for Example~\ref{ex:sz}. The supplementary script \texttt{verify\_revision.py} independently solves the unit-bond equations on the 539 biconnected simple graphs on two through seven vertices in the NetworkX graph atlas. Of these, 464 have a $K_4$ minor and inconsistent equations. Of the remaining 75, six give an indefinite matrix and 69 give a positive semidefinite matrix. The script also checks the determinant identity and the dimension of the span in Theorem~\ref{thm:size} on eleven configurations with $r\le4$. For its two largest determinants it uses exact interpolation on an integer simplex.
+The interlacer, matroid and minimum-order results are paper proofs. The original exact checks cover 130 multisets of path lengths and basis exchange for Example~\ref{ex:sz}. The supplementary script \texttt{verify\_revision.py} independently solves the unit-bond equations on the 539 biconnected simple graphs on two through seven vertices in the NetworkX graph atlas. Of these, 464 have a $K_4$ minor and inconsistent equations. Of the remaining 75, six give an indefinite matrix and 69 give a positive semidefinite matrix. The script also checks the determinant identity, the subset ranks of Corollary~\ref{cor:local}, and the dimension of the span in Theorem~\ref{thm:size} on eleven configurations with $r\le4$. For its two largest determinants it uses exact interpolation on an integer simplex.
+
+The additional Lean files in \texttt{lean/Revision} verify the subdivision identity, its row sums and cut-value recursion under the stated shore conditions, and the four-vertex obstruction in scalar form. For Theorem~\ref{thm:size} they derive the embedding and equality case from polarized identities on spanning generators with nondegenerate total forms, and evaluate the dimension given the source and kernel dimensions. The graph and matroid reductions, pole cancellation for the competing pencil, rigidity across slices and the span calculation still rely on the proofs here.
 
 \paragraph{Provenance.}
-This revision builds on the \href{https://github.com/HamiltonZeng/interlacers-lean/tree/222899544c39b99146299e5757aa31f91aaff5b0}{original manuscript and Lean project} (commit \texttt{2228995}). Generative AI tools contributed mathematical arguments, drafting, code, and Lean formalization in that project. OpenAI Codex (GPT-6.3-Astra) assisted with the independent derivation, the extension of the rigidity argument to varying coefficients, the binary free-extension test, the minimum-order result and the additional exact computations. The formalization described above concerns the original project. The new arguments await independent human review.
+This revision builds on the \href{https://github.com/HamiltonZeng/interlacers-lean/tree/222899544c39b99146299e5757aa31f91aaff5b0}{original manuscript and Lean project} (commit \texttt{2228995}). Generative AI tools contributed mathematical arguments, drafting, code, and Lean formalization in that project. OpenAI Codex assisted with the independent derivation, the extension of the rigidity argument to varying coefficients, the binary free-extension test, the minimum-order result, the additional exact computations and the supplementary Lean proofs. The new arguments await independent human review.
 
 \clearpage
 \begin{thebibliography}{10}
+\raggedright
 \bibitem{Bry} T. H. Brylawski.
 \emph{A combinatorial model for series-parallel networks}.
 Trans. Amer. Math. Soc. \textbf{154} (1971), 1--22.

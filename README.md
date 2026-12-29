@@ -2,6 +2,13 @@
 
 [最新论文 PDF](output/pdf/extensions.pdf) · [LaTeX 源稿](extensions.tex) · [定理 3.1 的 Lean 证明](lean/SAC/Theorem31.lean) · [查新与审阅笔记](review.md)
 
+## 定理 5.5、6.1 与推论 6.3
+
+修订稿给出二元拟阵自由扩张的半平面性质判据，以及乘子只含旧变量时半正定矩阵束的最小阶数。推论 6.3 计算任意一组旧变量的次数下界。相关已有结果与待核查问题见[文献记录](prior-art.md)。
+
+- 在仓库根目录运行 `python3 verify_revision.py`，需要 Python 3.12、SymPy 1.14 和 NetworkX 3.6。覆盖 539 张图和 11 组配置的 260 个子集。[精确计算结果](revision-checks.txt)
+- 完成下方 Lean 依赖安装后，回到仓库根目录运行 `python3 verify_revision_lean.py`。[新增证明](lean/Revision)覆盖细分与割值递推、实数上的四顶点矛盾、给定极化等式后的嵌入和维数计算。图与拟阵的对应、消极点和跨切片刚性仍需按正文复核。[9 项公理检查](revision-lean.txt)
+
 ## 协作入口
 
 - 修改论文请以 `extensions.tex` 为准。`interlacers.tex` 是保留 SAC 背景的早期版本，`bordered.tex` 是补充稿。
@@ -17,13 +24,13 @@ python3 verify_lean.py --fetch
 
 ---
 
-## 研究记录 · 三个环分别过关，为什么放在一起就失败了？
+## 首版研究记录 · 三个环分别过关，为什么放在一起就失败了？
 
 2026 年 12 月 28 日 · 合成算术上同调相关选题 · 研究初稿，尚未投稿
 
 [英文论文 PDF](output/pdf/interlacers.pdf) · [LaTeX 源稿](interlacers.tex) · [精确检查记录](verification.txt) · [判据工具](screen.py)
 
-**最新进展**　[独立英文稿，共 10 页](output/pdf/extensions.pdf) · [LaTeX](extensions.tex) · [查新与投稿判断](review.md) · [Lean 复核范围](lean/README.md) · [内核复核记录](lean/verification.txt) · [图例精确检查](extensions-checks.txt) · [行列式平均问题补充稿](output/pdf/bordered.pdf)
+**最新进展**　[修订英文稿，共 16 页](output/pdf/extensions.pdf) · [LaTeX](extensions.tex) · [查新与投稿判断](review.md) · [Lean 复核范围](lean/README.md) · [内核复核记录](lean/verification.txt) · [图例精确检查](extensions-checks.txt) · [行列式平均问题补充稿](output/pdf/bordered.pdf)
 
 原稿定理 3.1 和引理 2.3 的清分母版本已在本机通过 Lean。独立稿第 4、5 节改为拟阵与图应用，保留前 3 节的原编号。原稿仍可用于查阅 SAC 方向。下文保留首版研究记录。
 
