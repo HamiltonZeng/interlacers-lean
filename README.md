@@ -2,6 +2,19 @@
 
 [最新论文 PDF](output/pdf/extensions.pdf) · [LaTeX 源稿](extensions.tex) · [定理 3.1 的 Lean 证明](lean/SAC/Theorem31.lean) · [查新与审阅笔记](review.md)
 
+## 定理 5.5、6.1 与推论 6.6
+
+修订稿给出二元拟阵自由扩张的半平面性质判据，以及乘子只含旧变量时半正定矩阵束的最小阶数。推论 6.3 计算任意一组旧变量的次数下界。命题 6.4、6.5 与推论 6.6 把单切片上的压缩结论推广到多变量仿射表示。详见[文献记录](prior-art.md)和 [English verification guide](verification.md)。
+
+- 在仓库根目录运行 `python3 verify_revision.py`，需要 Python 3.12、SymPy 1.14 和 NetworkX 3.6。检查 539 张图、11 组矩阵配置的 260 个子集、297 组三点恒等式及 414 个极化等式。[精确计算结果](revision-checks.txt)
+- 先进入 lean 目录按下方说明验证原项目，再回到仓库根目录运行 `python3 verify_revision_lean.py`。脚本在临时目录重新编译 31 个补充模块并调用 Lean 内核重放。[75 项公理检查及重放记录](revision-lean.txt)
+
+### 形式化范围
+
+- **定理 5.5 的图论部分**。[vectors_iff_deletion](lean/Revision/CutVectors.lean) 证明存在总和为零、每个极小割一岸之和长度为一的顶点向量，当且仅当二顶点删除矩阵半正定。两岸连通和剩余分量均按无向可达性定义。网络细分要求删去所选边后图连通。[直和的稳定性](lean/Revision/Products.lean) 在非零和正比例缩放前提下单独证明。从一般二元拟阵归约到网络、生成多项式展开及稳定性与割方程的联系仍依赖论文。
+- **命题 6.4、6.5**。[单切片最小性](lean/Revision/Attainment.lean) 给出构造、最小阶数和压缩。[部分取倒数后的压缩](lean/Revision/Universal.lean) 对所有坐标同时成立，假设容许表示存在。
+- **推论 6.6**。[frame_minimum](lean/Revision/Global.lean) 从基为单位阵、二部支撑连通的配置和非零半正定提升矩阵出发，验证最小阶数、统一压缩与同阶正交等价。[分块恒等式](lean/Revision/SchurLift.lean)、[跨切片比较](lean/Revision/Configurations.lean)和[上下界](lean/Revision/FrameSize.lean)均进入最终证明。容许乘子为正象限上只依赖旧变量的任意函数。定理 6.1 的去环、基变换、乘子多项式化和次数结论依赖论文。
+
 ## 协作入口
 
 - 修改论文请以 `extensions.tex` 为准。`interlacers.tex` 是保留 SAC 背景的早期版本，`bordered.tex` 是补充稿。
@@ -17,13 +30,13 @@ python3 verify_lean.py --fetch
 
 ---
 
-## 研究记录 · 三个环分别过关，为什么放在一起就失败了？
+## 首版研究记录 · 三个环分别过关，为什么放在一起就失败了？
 
 2026 年 12 月 28 日 · 合成算术上同调相关选题 · 研究初稿，尚未投稿
 
 [英文论文 PDF](output/pdf/interlacers.pdf) · [LaTeX 源稿](interlacers.tex) · [精确检查记录](verification.txt) · [判据工具](screen.py)
 
-**最新进展**　[独立英文稿，共 10 页](output/pdf/extensions.pdf) · [LaTeX](extensions.tex) · [查新与投稿判断](review.md) · [Lean 复核范围](lean/README.md) · [内核复核记录](lean/verification.txt) · [图例精确检查](extensions-checks.txt) · [行列式平均问题补充稿](output/pdf/bordered.pdf)
+**最新进展**　[修订英文稿，共 17 页](output/pdf/extensions.pdf) · [LaTeX](extensions.tex) · [查新与投稿判断](review.md) · [Lean 复核范围](lean/README.md) · [内核复核记录](lean/verification.txt) · [图例精确检查](extensions-checks.txt) · [行列式平均问题补充稿](output/pdf/bordered.pdf)
 
 原稿定理 3.1 和引理 2.3 的清分母版本已在本机通过 Lean。独立稿第 4、5 节改为拟阵与图应用，保留前 3 节的原编号。原稿仍可用于查阅 SAC 方向。下文保留首版研究记录。
 
