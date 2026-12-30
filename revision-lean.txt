@@ -17,6 +17,20 @@ Revision/Shore.lean ffb7731871ec4de4dff0399ea48c91dc6ef67d0072588df687a529826932
 'Revision.Network.graph_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
 Revision/MatrixCriterion.lean 954eed3f48897ed05f2a3f8a0b2793ec05c92d696ef7744c4378ab96d3d66e51
 'Revision.Network.matrix_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Revision/Deletion.lean 6e67f7e50100e35f84fe1e6456f209bb59956adc18d35feda6e09da7d89023e3
+'Revision.Network.new_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.Network.old_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Revision/ClosedForm.lean d6fb24b7715a12f2e671dd4d812287f2231a432437a28b5b0feb3d89bd648d2a
+'Revision.Network.update_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.Network.closed_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.Network.deletion_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Revision/Components.lean 56ffe57ba21ee8a3f04dbfcb5947abe4415c962f5be5cb7243d8b7928a120840
+'Revision.Network.component_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.Network.gram_iff_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Revision/Products.lean 7dfb2fd7f4fc6c96dc3fff4ce7bf12003ab57872c2961efaee82a082b862448a
+'Revision.stable_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.product_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.stable_product' depends on axioms: [propext, Classical.choice, Quot.sound]
 Revision/FivePoint.lean 640d8c9aaefa3595802ce5ea517388067dc8cd9edf3888cc662ca8716edbfc43
 'Revision.affine_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Revision.polynomial_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -29,25 +43,53 @@ Revision/Span.lean d1018fd633a50aa7df0506117d2ed60f2e15f10836dfd1791f00b53eb3df8
 Revision/Size.lean 354248f8123a273fc1bc579647a237ba22a5978ce7befa7367b677b10dd6b8a9
 'Revision.projected_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Revision.matrix_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
-Revision/Lower.lean d56f87db558ca05d9a5084ac8bac296d6835f35a8b4b8ca87020e607522477c9
+Revision/UpperSize.lean 032cc466b8b09ee941a9186524fdffd6d7fa39127f920457d8e08dfa566c309b
+'Revision.matrix_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Revision/Space.lean 31459d897d8a70dec752a600a0caffeecdde0ea5a8e18533a934ebfa75b9773b
+'Revision.compression_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+Revision/Lower.lean f4eb627d90b3d991d3eb8bf0c7767b12360879bf73542dfb3e0b8c353f44579c
+'Revision.realization_span' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Revision.realization_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
-Revision/Determinant.lean bde7f6d84007847c9b80cff2fc4f60fcee5e3238f1db213fb84dcae26536741d
-'Revision.rank_one_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Revision.scalar_from_det' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Revision.determinant_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 Revision/Gram.lean ee0569342148fb455336d278992f45341993657f2f3409e0d812a842e6111144
 'Revision.gram_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Revision.dimension_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Revision/Comparison.lean 1ed02174621a18757fd36b0672e51058e586e2a5e2b2205d8b4e4a920677172c
+'Revision.same_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.response_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+Revision/Determinant.lean 378c61aaae6e79f9a913cc36346832baecd73c4fbbcd8f675e517452f046f874
+'Revision.rank_one_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.scalar_from_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.determinant_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.determinant_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+Revision/Construction.lean faa7a84f5752c1bf9d58f697921f3b6ca52429dc1e81a83567a6e750ada92bec
+'Revision.exists_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+Revision/Coordinates.lean 9d800847bd85821d0ca6a76b69da5314dbcac686faaf6561a3f8ced2fae610b1
+'Revision.normalized_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+Revision/Attainment.lean 72dea441065d3f6b22a08105153cd8ee91cedde4eff6de7c739801d79832ae5b
+'Revision.transfer_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.response_to_pencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.sharp_pencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.slice_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Revision.UpperSize
 replaying Revision.Subdivision
 replaying Revision.Span
+replaying Revision.Space
 replaying Revision.Slice
 replaying Revision.Size
 replaying Revision.Shore
+replaying Revision.Products
 replaying Revision.Network
 replaying Revision.MatrixCriterion
 replaying Revision.Lower
 replaying Revision.Gram
 replaying Revision.FivePoint
 replaying Revision.Determinant
+replaying Revision.Deletion
+replaying Revision.Coordinates
+replaying Revision.Construction
+replaying Revision.Components
+replaying Revision.Comparison
+replaying Revision.ClosedForm
 replaying Revision.Bond
-Passed 12 Lean files and 27 selected axiom reports.
+replaying Revision.Attainment
+Passed 22 Lean files and 49 selected axiom reports.

@@ -1,4 +1,4 @@
-import Revision.Lower
+import Revision.Comparison
 import Mathlib.LinearAlgebra.Matrix.BilinearForm
 
 namespace Revision
@@ -124,6 +124,64 @@ private theorem gram_rows (D : Sq) (hd : D.PosSemidef) :
   conv => lhs; rw [hr, ← mulVec_mulVec, dotProduct_mulVec, vecMul_transpose]
   rfl
 
+structure Admissible (A B : Matrix (Fin n) (Fin n) ℝ) (z₀ : Fin n → ℝ)
+    (d : ℕ) where
+  N : (Fin n → ℝ) → Matrix (Fin d) (Fin d) ℝ
+  W : Fin n → Matrix (Fin d) (Fin d) ℝ
+  D : Matrix (Fin d) (Fin d) ℝ
+  q : (Fin n → ℝ) → ℝ
+  pd : ∀ z, Positive z → (N z).PosDef
+  hw : ∀ i, (W i).PosSemidef
+  hd : D.PosSemidef
+  slope : ∀ z, Positive z → ∀ i (t : ℝ),
+    N (Function.update z i t) = N (Function.update z i 0) + t • W i
+  det : ∀ z, Positive z → ∀ t : ℝ, (N z + t • D).det =
+    q z * ((dMat A z).det + t*(B * (dMat A z).adjugate).trace)
+  hz : Positive z₀
+  norm : N z₀ = 1
+  pos : 0 < q z₀ * (B * (dMat A z₀).adjugate).trace
+
+theorem Admissible.response {A B : Matrix (Fin n) (Fin n) ℝ} {z₀ : Fin n → ℝ}
+    (P : Admissible A B z₀ d) :
+    ∃ R : Response A B (Fin d → ℝ),
+      (∀ z, R.N z = Matrix.toBilin' (P.N z)) ∧
+      (∀ v w, v ⬝ᵥ P.D *ᵥ w = R.b v * R.b w) := by
+  obtain ⟨N,W,D,q,pd,hw,hd,slope,det,hz,norm,pos⟩ := P
+  dsimp only
+  have at0 := det z₀ hz 0
+  simp [norm] at at0
+  have hr : D.rank = 1 := by
+    apply rank_one_slope D hd _ pos
+    intro t
+    have e := det z₀ hz t
+    rw [norm] at e
+    rw [e, mul_add, ← at0]
+    ring
+  obtain ⟨b,ne,rfl⟩ := factor_slope D hd hr
+  let l : (Fin d → ℝ) →ₗ[ℝ] ℝ :=
+    { toFun := fun v => b ⬝ᵥ v
+      map_add' := fun _ _ => dotProduct_add _ _ _
+      map_smul' := fun _ _ => dotProduct_smul _ _ _ }
+  let x := fun z => (dMat A z).det • ((N z)⁻¹ *ᵥ b)
+  let R : Response A B (Fin d → ℝ) := Response.mk (fun z => Matrix.toBilin' (N z))
+    (fun i => Matrix.toBilin' (W i))
+    (fun z h i t => by rw [slope z h, map_add, map_smul])
+    (fun i => gram_rows _ (hw i)) l x (fun z h => definite_form _ (pd z h))
+    (by
+      intro z h w
+      rw [(definite_form _ (pd z h)).1, Matrix.toBilin'_apply']
+      unfold x
+      rw [Matrix.mulVec_smul, mulVec_mulVec, Matrix.mul_nonsing_inv _
+        ((isUnit_iff_isUnit_det _).mp (pd z h).isUnit), one_mulVec, dotProduct_smul,
+        smul_eq_mul, dotProduct_comm]
+      rfl)
+    (fun z h => scalar_from_det _ (pd z h) b ne _ _ _ (det z h))
+  refine ⟨R,fun _ => rfl,?_⟩
+  intro v w
+  rw [vecMulVec_mulVec, op_smul_eq_smul, dotProduct_smul, smul_eq_mul,
+    dotProduct_comm v b, mul_comm]
+  rfl
+
 -- Normalized diagonal slice. The multiplier is an arbitrary function of
 -- the old variables, with no degree or sign assumption.
 theorem determinant_lower (A B : Matrix (Fin n) (Fin n) ℝ) (ha : A.IsSymm)
@@ -140,35 +198,30 @@ theorem determinant_lower (A B : Matrix (Fin n) (Fin n) ℝ) (ha : A.IsSymm)
     (z₀ : Fin n → ℝ) (hz : Positive z₀) (norm : N z₀ = 1)
     (pos : 0 < q z₀ * (B * (dMat A z₀).adjugate).trace) :
     n*B.rank - B.rank.choose 2 ≤ d := by
-  have at0 := det z₀ hz 0
-  simp [norm] at at0
-  have hr : D.rank = 1 := by
-    apply rank_one_slope D hd _ pos
-    intro t
-    have e := det z₀ hz t
-    rw [norm] at e
-    rw [e, mul_add, ← at0]
-    ring
-  obtain ⟨b,ne,rfl⟩ := factor_slope D hd hr
-  let l : (Fin d → ℝ) →ₗ[ℝ] ℝ :=
-    { toFun := fun v => b ⬝ᵥ v
-      map_add' := fun _ _ => dotProduct_add _ _ _
-      map_smul' := fun _ _ => dotProduct_smul _ _ _ }
-  let x := fun z => (dMat A z).det • ((N z)⁻¹ *ᵥ b)
-  have bound := realization_lower A B ha hc hb i₀ (fun z => Matrix.toBilin' (N z))
-    (fun i => Matrix.toBilin' (W i))
-    (fun z h i t => by rw [slope z h, map_add, map_smul])
-    (fun i => gram_rows _ (hw i)) l x (fun z h => definite_form _ (pd z h))
-    (by
-      intro z h w
-      rw [(definite_form _ (pd z h)).1, Matrix.toBilin'_apply']
-      unfold x
-      rw [Matrix.mulVec_smul, mulVec_mulVec, Matrix.mul_nonsing_inv _
-        ((isUnit_iff_isUnit_det _).mp (pd z h).isUnit), one_mulVec, dotProduct_smul,
-        smul_eq_mul, dotProduct_comm]
-      rfl)
-    (fun z h => scalar_from_det _ (pd z h) b ne _ _ _ (det z h))
-  simpa using bound
+  let P : Admissible A B z₀ d := ⟨N,W,D,q,pd,hw,hd,slope,det,hz,norm,pos⟩
+  obtain ⟨R,_,_⟩ := P.response
+  simpa using realization_lower A B ha hc hb i₀ R.N R.D R.slope R.fac R.b R.x R.pd R.sol R.val
+
+theorem determinant_embedding {d' : ℕ} {A B : Matrix (Fin n) (Fin n) ℝ}
+    {z₀ : Fin n → ℝ} (ha : A.IsSymm)
+    (hc : ∀ j k : Fin n, Relation.ReflTransGen (fun u v => A v u ≠ 0) j k)
+    (hb : B.PosSemidef) (i₀ : Fin n)
+    (P : Admissible A B z₀ d) (Q : Admissible A B z₀ d')
+    (sharp : d = n*B.rank - B.rank.choose 2) :
+    ∃ T : (Fin d → ℝ) →ₗ[ℝ] (Fin d' → ℝ), Function.Injective T ∧
+      (∀ v w, v ⬝ᵥ w = T v ⬝ᵥ T w) ∧
+      (∀ z, Positive z → ∀ v w, v ⬝ᵥ P.N z *ᵥ w = T v ⬝ᵥ Q.N z *ᵥ T w) ∧
+      (∀ v w, v ⬝ᵥ P.D *ᵥ w = T v ⬝ᵥ Q.D *ᵥ T w) ∧
+      (d = d' → Function.Surjective T) := by
+  obtain ⟨R,hR,bR⟩ := P.response
+  obtain ⟨S,hS,bS⟩ := Q.response
+  obtain ⟨T,inj,_,eq,lin,surj⟩ := response_embedding R S ha hc hb i₀ (by simpa using sharp)
+  simp only [hR,hS,Matrix.toBilin'_apply'] at eq
+  refine ⟨T,inj,?_,eq,?_,fun h => surj (by simp [h])⟩
+  · simpa only [P.norm,Q.norm,one_mulVec] using eq z₀ P.hz
+  · intro v w
+    rw [bR,bS,lin,lin]
 
 #print axioms determinant_lower
+#print axioms determinant_embedding
 end Revision

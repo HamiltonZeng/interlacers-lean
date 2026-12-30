@@ -2,18 +2,17 @@
 
 [最新论文 PDF](output/pdf/extensions.pdf) · [LaTeX 源稿](extensions.tex) · [定理 3.1 的 Lean 证明](lean/SAC/Theorem31.lean) · [查新与审阅笔记](review.md)
 
-## 定理 5.5、6.1 与推论 6.3
+## 定理 5.5、6.1 与命题 6.4
 
-修订稿给出二元拟阵自由扩张的半平面性质判据，以及乘子只含旧变量时半正定矩阵束的最小阶数。推论 6.3 计算任意一组旧变量的次数下界。相关已有结果与待核查问题见[文献记录](prior-art.md)。
+修订稿给出二元拟阵自由扩张的半平面性质判据，以及乘子只含旧变量时半正定矩阵束的最小阶数。推论 6.3 计算任意一组旧变量的次数下界。命题 6.4 在一个连通仿射切片上证明最小阶数和正交压缩，允许旧变量乘子为任意实值函数。详见[文献记录](prior-art.md)。
 
-- 在仓库根目录运行 `python3 verify_revision.py`，需要 Python 3.12、SymPy 1.14 和 NetworkX 3.6。覆盖 539 张图和 11 组配置的 260 个子集。[精确计算结果](revision-checks.txt)
-- 从仓库根目录进入 lean 目录执行下方原项目验证，再回到根目录运行 `python3 verify_revision_lean.py`。脚本在临时目录重新编译 12 个模块并调用 Lean 内核重放。[27 项公理检查及重放记录](revision-lean.txt)
+- 在仓库根目录运行 `python3 verify_revision.py`，需要 Python 3.12、SymPy 1.14 和 NetworkX 3.6。检查 539 张图、11 组配置的 260 个子集与 297 组三点恒等式。[精确计算结果](revision-checks.txt)
+- 先进入 lean 目录按下方说明验证原项目，再回到仓库根目录运行 `python3 verify_revision_lean.py`。脚本在临时目录重新编译 22 个模块并调用 Lean 内核重放。[49 项公理检查及重放记录](revision-lean.txt)
 
 ### 形式化范围
 
-[矩阵判据](lean/Revision/MatrixCriterion.lean)从具体边关系定义的割出发，证明串并联构造上零行和 Gram 方程的可行性等价于递推矩阵半正定。细分时要求删去所选边后图连通。与二顶点删除公式的对应、稳定性和二元拟阵归约依赖论文。
-
-[命题 6.4](lean/Revision/Determinant.lean)从一个连通对角切片上的归一化行列式恒等式出发，证明精确阶数下界。允许乘子为旧变量的任意实值函数。定理 6.1 的全局构造与跨切片刚性依赖论文。[Gram 嵌入](lean/Revision/Gram.lean)以所有极化等式成立为前提。
+- **定理 5.5 的图论部分**。[gram_iff_deletion](lean/Revision/Components.lean) 从串并联构造证明，所有极小割上的零行和 Gram 方程有半正定解，当且仅当二顶点删除矩阵半正定。连通分量按剩余顶点的无向可达等价类计数。细分时要求删去所选边后图连通。[乘积稳定性](lean/Revision/Products.lean)与 K₄ 矛盾单独验证。从一般二元拟阵归约到网络、由稳定性导出割方程等步骤仍依赖论文。
+- **命题 6.4 的完整证明**。[determinant_lower](lean/Revision/Determinant.lean) 给出下界。[slice_minimum](lean/Revision/Attainment.lean) 从具体矩阵出发构造达到下界的表示，证明最小性、到任意容许表示的等距嵌入，以及同阶时的正交等价。定理 6.1 还需从一般配置选取连通切片、建立多项式整除性和跨切片刚性，这些步骤仍依赖论文。
 
 ## 协作入口
 

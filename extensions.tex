@@ -34,7 +34,7 @@
 \vspace{5pt}
 {\large of real determinantal polynomials\par}
 \vspace{9pt}
-{\small Working paper for mathematical review \quad $\cdot$ \quad 29 December 2026}
+{\small Working paper for mathematical review \quad $\cdot$ \quad 30 December 2026}
 \end{center}
 
 \begin{abstract}
@@ -59,7 +59,7 @@ Kummer, Plaumann and Vinzant \cite[Proposition 4.1 and Examples 6.1--6.2]{KPV} p
 
 A second question concerns the passage from weights to supports. The determinant construction of Choe, Oxley, Sokal and Wagner \cite[Theorem 8.1]{COSW} supplies stable weights from a complex representation. Br\"and\'en and Gonz\'alez D'Le\'on \cite[Theorem 1.4]{BG} characterize binary matroids with stable weights. Theorem~\ref{thm:binary} gives a converse to the determinant construction at the level of supports whenever one deletion or contraction is binary. We first recover a positive semidefinite matrix for the weights and then replace its range by a single generic rational vector preserving the support.
 
-Section~\ref{sec:cuts} treats equal weights. Choe et al.\ \cite[Examples 4.2 and 11.4]{COSW} found that freely extending the cycle matroid of $K_4$ destroys the half-plane property. We show how this obstruction, the series-parallel characterization and a two-vertex deletion formula give an exact test for every binary input matroid. Section~\ref{sec:size} returns to the weights. For a connected rank-$r$ configuration with lift of rank $s>0$, the least order of a real positive semidefinite determinant representing the extension times a multiplier independent of the new variable is $rs-\binom{s}{2}$.
+Section~\ref{sec:cuts} treats equal weights. Choe et al.\ \cite[Examples 4.2 and 11.4]{COSW} found that freely extending the cycle matroid of $K_4$ destroys the half-plane property. We show how this obstruction, the series-parallel characterization and a two-vertex deletion formula give an exact test for every binary input matroid. Section~\ref{sec:size} returns to the weights. For a connected rank-$r$ configuration with lift of rank $s>0$, the least order of a real positive semidefinite determinant representing the extension times a multiplier independent of the new variable is $rs-\binom{s}{2}$. Proposition~\ref{prop:slice} proves a corresponding minimum and compression theorem on a single positive affine slice, even for a multiplier with no regularity assumption.
 
 \section{The fixed off-diagonal problem}
 Here and below a generic real point lies outside a proper real algebraic subset. Fix $A\in\Sym_n$, write $M(z)=\diag z-A$ and $p(z)=\det M(z)$, and set $\HH=\{s\in\mathbb C:\operatorname{Im}s>0\}$. A real polynomial is \emph{real stable} if it is nonzero whenever all its arguments belong to $\HH$.
@@ -501,9 +501,9 @@ For $N$ as above, $\deg_F\det N$ equals the rank of $\sum_{e\in F}A_e$. The comm
 
 For a connected graph as in Theorem~\ref{thm:theta} with HPP, put $r=|V(G)|-1$. The minimum orders are $\binom{r+1}{2}$ in the strict case and $\binom{r+1}{2}-1$ at equality, by the two possible ranks in that theorem. The restriction that $q$ be independent of $w$ is used to force the new coefficient to have rank one.
 
-\subsection*{A lower bound on one affine slice}
+\subsection*{Minimum order on a single affine slice}
 
-The order bound already follows on a single slice. This gives a second proof that avoids the passage from fixed to varying coefficients in Theorem~\ref{thm:weights}.
+Freezing the off-diagonal entries removes the need for the varying-coefficient argument in Theorem~\ref{thm:weights}. The constant term of the competing pencil must now be included in the compression.
 
 \begin{proposition}\label{prop:slice}
 Let $A$ be real symmetric of order $r\ge1$ with connected support. Put $M=\diag z-A$, $p_0=\det M$ and $h_0=\tr(B\adj M)$ with $B\succeq0$ of rank $s$. Suppose $N=N_0+\sum_i z_i W_i$ is positive definite for $z>0$, $W_i,D\succeq0$, and
@@ -512,6 +512,8 @@ Let $A$ be real symmetric of order $r\ge1$ with connected support. Put $M=\diag 
   \quad(z>0,\ w\in\R).
 \]
 If $N(z_0)=I$ and $q(z_0)h_0(z_0)>0$ at one positive point, then the order of $N$ is at least $rs-\binom{s}{2}$. Here $q$ may be an arbitrary real function on the positive orthant.
+
+Suppose further that $M(z)\succ0$ for all $z>0$ and $h_0(z_0)>0$. Among the representations above at a fixed $z_0$, the minimum order is $d_*=rs-\binom{s}{2}$. Every minimizing pencil is an orthogonal compression of every admissible pencil. In particular, all minimizers are orthogonally congruent.
 \end{proposition}
 \begin{proof}
 As above $D=bb^T$, and the five-point argument gives the polynomial vector $a=p_0N^{-1}b$. For $W_i=L_i^TL_i$, the mixed identity gives $\|L_i a\|^2=v_i^TBv_i$, with $v_i=\adj(M)e_i$. This polynomial identity extends from the positive orthant. Theorem~\ref{thm:sos} gives $L_i a=R_i v_i$ with $R_i^TR_i=B$. Hence the linear map taking $u$ to the matrix with columns $R_i^TL_i u$ sends $a(z)$ to $B\adj M(z)$.
@@ -520,31 +522,38 @@ The adjugates at positive points span $\Sym_r$. Indeed, an annihilating function
 \[
  \det(M')\adj M-\det(M)\adj M'=v_iv_i^T
 \]
-follows by the rank-one inverse formula and continuity. On the kernel chart of Section~2 the vectors $v_i$ are nonzero multiples of generic $x$, so the functional annihilates every $xx^T$. The image of the linear map therefore contains $B\Sym_r$, of dimension $rs-\binom{s}{2}$ by the same kernel count as before.
+follows by the rank-one inverse formula and continuity. On the kernel chart of Section~2 the vectors $v_i$ are nonzero multiples of generic $x$, so the functional annihilates every $xx^T$. Thus even the restriction of the linear map to $\operatorname{span}\{a(z):z>0\}$ has image $B\Sym_r$. Its dimension is $d_*$ by the kernel count above. In particular the responses span the entire realization space at order $d_*$.
+
+For attainment write $B=VV^T$ with $s$ columns. Use the compression $C$ of Theorem~\ref{thm:size} with $X=M$ and the same vector $v$. The coordinate slopes are positive semidefinite. Since $M$ is positive definite, \eqref{eq:transfer} and the determinant lemma give the required identity with $q=\det C/p_0$. A congruence normalizes $C(z_0)$ to the identity and scales $q$ by a positive constant.
+
+To compare two representations, take positive $z,z',t$. Using $N(z)a(z)=p_0(z)b$, $b^Ta(z')=h_0(z')$ and $L_i a=R_i v_i$ gives
+\begin{equation}\label{eq:slice-kernel}
+ a(z)^TN(t)a(z')=p_0(z)h_0(z')+
+ \sum_i(t_i-z_i)v_i(z)^TBv_i(z').
+\end{equation}
+At $t=z_0$ the right side determines the Gram matrix of any finite list of responses independently of the representation. Consequently, sending each response of a minimizer to the corresponding response of a competitor preserves norms of all linear combinations. This defines an isometry on the whole minimizing space. Varying $t$ in \eqref{eq:slice-kernel} gives compression of the affine pencil, including its constant term. The identity $b^Ta=h_0$ gives compression of $bb^T$. In equal dimensions the isometry is onto.
 \end{proof}
 
 To recover the order bound in Theorem~\ref{thm:size}, normalize a basis of $U$ to the identity and fix the nonbasis variables at generic positive values. The off-diagonal support is then connected. The matrix $M$ is positive definite for positive basis variables and $h_0/p_0>0$. Normalize the competing pencil by congruence at one such point and absorb the positive constant into $q$. The proposition applies.
 
-\clearpage
 \section*{Formal verification and scope}
-The accompanying Lean project formalizes the length and summand assertions of Theorem~\ref{thm:sos} for arbitrary dimension. It uses $T(x)=\prod_j x_j$ and the polynomial
+The original Lean project proves the length and summand assertions of Theorem~\ref{thm:sos}. For $T(x)=\prod_j x_j$ put
 \[
  W_i(x)=\adj\!\big(\diag(Ax)-\diag(x)A\big)_{ii}.
 \]
-On the kernel locus $W_i=T x_i k$, so $T v_i(\beta(x))=W_i(x)x$. The formal version of Lemma~\ref{lem:poles} uses a coordinate monomial times a power of $W_i$ as denominator and a continuous majorant on a dense set after clearing denominators. It allows different boxes for the slices. The theorem \texttt{SAC.connected\_pole\_removal} uses arbitrary nonnegative integer exponents. In the sum of squares argument a separate proof specializes the interpolation to degree one after cancellation of split univariate factors.
+On the kernel locus $W_i=T x_i k$, so $T v_i(\beta(x))=W_i(x)x$. The formal proof of pole removal in \texttt{SAC.connected\_pole\_removal} clears a denominator consisting of a coordinate monomial times a power of $W_i$ and uses a continuous majorant on a dense set. For sums of squares the proof specializes interpolation to degree one after cancelling split factors.
 
-The declaration \texttt{SAC.theorem\_3\_1} takes real symmetric $A$ with connected support, an index $i$, and positive semidefinite $B$. Each square root is a polynomial in $t$ with coefficients in $\R[z]$. The proof differentiates formally in $t$ and in a shift of $z_i$, eliminates any $t$ dependence of the summands, and proves their identities in the polynomial ring. The declaration \texttt{SAC.rayleigh\_sos\_length} expresses the minimum using \texttt{IsLeast}. The coefficient identity \texttt{SAC.gram\_coefficients} computes the monomial Gram entries from a factorization. Passing from an abstract positive semidefinite Gram matrix to a sum of squares uses the ordinary Gram factorization.
+For symmetric $A$ with connected support and $B\succeq0$, \texttt{SAC.theorem\_3\_1} uses formal differentiation to eliminate $t$ from each square root in $\R[z][t]$. The theorem \texttt{SAC.rayleigh\_sos\_length} expresses the minimum using \texttt{IsLeast}. The lemma \texttt{SAC.gram\_coefficients} computes monomial Gram entries from a factorization.
 
-The original exact checks cover 130 multisets of path lengths and basis exchange for Example~\ref{ex:sz}. The supplementary script \texttt{verify\_revision.py} independently solves the unit-bond equations on the 539 biconnected simple graphs on two through seven vertices in the NetworkX graph atlas. Of these, 464 have a $K_4$ minor and inconsistent equations. Of the remaining 75, six give an indefinite matrix and 69 give a positive semidefinite matrix. The script also checks the determinant identity, the subset ranks of Corollary~\ref{cor:local}, and the dimension of the span in Theorem~\ref{thm:size} on eleven configurations with $r\le4$. For its two largest determinants it uses exact interpolation on an integer simplex.
+The original checks cover 130 path-length multisets and basis exchange for Example~\ref{ex:sz}. The script \texttt{verify\_revision.py} solves the bond equations on all 539 biconnected simple graphs in the NetworkX atlas with two to seven vertices. The 464 with a $K_4$ minor have inconsistent equations. Of the other 75, six yield indefinite matrices and 69 positive semidefinite ones. Eleven rational configurations test the determinant, span and subset ranks in Section~\ref{sec:size}. For each we check \eqref{eq:slice-kernel} on 27 triples using both the compressed and repeated-block pencils.
 
-In \texttt{lean/Revision}, \texttt{Network.matrix\_criterion} (in namespace \texttt{Revision}) proves equivalence of positive semidefiniteness of the recursively constructed matrix and feasibility of the zero-sum Gram equations on all bonds. It assumes the edge being subdivided is a nonbridge. The identification with the deletion counts in \eqref{eq:delete-pair}, the stability criterion and the reduction from binary matroids are paper arguments.
+For Theorem~\ref{thm:all-binary}, the Lean theorem \texttt{Revision.Network.\allowbreak gram\_iff\_deletion} identifies feasibility of the zero-row-sum bond equations with positive semidefiniteness of \eqref{eq:delete-pair}. Components are equivalence classes of surviving vertices under undirected reachability. The network construction requires that deleting the edge to be subdivided leaves a connected graph. The pointwise product rule and the real $K_4$ contradiction are separate checks. The matroid reduction and the passage from stability to bond equations remain paper arguments.
 
-The declaration \texttt{Revision.determinant\_lower} proves Proposition~\ref{prop:slice} from its determinant identity, with the coordinate slopes encoded by finite differences. Its proof includes the rank-one reduction, five-point argument, fixed-slice rigidity, adjugate span and dimension bound. The separate \texttt{Revision.gram\_embedding} proves the embedding from polarized identities on spanning generators. Passing to the slice, constructing the polynomial multiplier and deriving the global polarized identities in Theorem~\ref{thm:size} still require the paper proofs.
+The Lean proof of Proposition~\ref{prop:slice} uses finite differences for the slopes. The declarations \texttt{Revision.determinant\_lower} and \texttt{Revision.slice\_minimum} give the bound and the full minimum and compression result, respectively. Passing to a connected slice, polynomial divisibility and rigidity across slices in Theorem~\ref{thm:size} remain paper arguments.
 
 \paragraph{Provenance.}
 This revision builds on the \href{https://github.com/HamiltonZeng/interlacers-lean/tree/222899544c39b99146299e5757aa31f91aaff5b0}{original manuscript and Lean project} (commit \texttt{2228995}). Generative AI tools contributed mathematical arguments, drafting, code, and Lean formalization in that project. OpenAI Codex assisted with the independent derivation, the extension of the rigidity argument to varying coefficients, the binary free-extension test, the minimum-order result, the additional exact computations and the supplementary Lean proofs. The new arguments await independent human review.
 
-\clearpage
 \begin{thebibliography}{10}
 \raggedright
 \bibitem{Bry} T. H. Brylawski.

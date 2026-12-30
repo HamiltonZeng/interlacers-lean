@@ -182,6 +182,36 @@ def verify_on_grid(variables, compressed, border, p, h, r):
     print(f"  Homogeneous polynomial identity verified on {count} simplex nodes.")
 
 
+def verify_slice(columns, factor, variables, x, basis, compressed, border):
+    """Compare compressed and repeated-block pencils on a fixed affine slice."""
+    r, s = factor.shape
+    assert columns[:, :r] == sp.eye(r)
+    # Only the first r coordinates vary. All other summands remain in the intercept.
+    points = [dict(zip(variables, [1 + ((i + 1) * j) % 7 if i < r else i + 1
+                                   for i in range(len(variables))])) for j in (0, 1, 3)]
+    b = factor * factor.T
+    data = []
+    for z in points:
+        m = x.subs(z)
+        p, adj = m.det(), m.adjugate()
+        h = sp.trace(b * adj)
+        c = compressed.subs(z)
+        a = p * c.inv() * border
+        full = p * sp.kronecker_product(sp.eye(s), m.inv()) * factor.vec()
+        assert basis * a == full == (adj * factor).vec()
+        assert (border.T * a)[0] == h
+        data.append((z, p, adj, h, a, full))
+    for z, p, adj, _, a, full in data:
+        for _, _, adj2, h2, a2, full2 in data:
+            for t in points:
+                expected = p * h2 + sum((t[u] - z[u]) * (adj * b * adj2)[i, i]
+                                         for i, u in enumerate(variables[:r]))
+                assert (a.T * compressed.subs(t) * a2)[0] == expected
+                repeated = sp.kronecker_product(sp.eye(s), x.subs(t))
+                assert (full.T * repeated * full2)[0] == expected
+    return len(data) ** 3
+
+
 def verify_compression(columns, factor):
     """Use a rational basis of W, allowing a nonidentity metric."""
     r, s = factor.shape
@@ -196,6 +226,7 @@ def verify_compression(columns, factor):
     assert basis.cols == d
     compressed = basis.T * sp.kronecker_product(sp.eye(s), x) * basis
     border = basis.T * factor.vec()
+    triples = verify_slice(columns, factor, variables, x, basis, compressed, border)
     if d >= 9:
         verify_on_grid(variables, compressed, border, p, h, r)
     else:
@@ -224,7 +255,7 @@ def verify_compression(columns, factor):
         block = sum((coefficients[i] for i in indices), sp.zeros(d))
         assert block.rank() == t * s - comb(j, 2)
     print(f"r={r}, s={s}, variables={len(variables)}, dimension={d}, "
-          f"multiplier degree={d-r}, subsets={1 << columns.cols}")
+          f"multiplier degree={d-r}, subsets={1 << columns.cols}, slice triples={triples}")
 
 
 def size_checks():
