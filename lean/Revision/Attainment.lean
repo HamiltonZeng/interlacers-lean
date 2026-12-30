@@ -29,10 +29,10 @@ theorem linear_coords (l : (Fin d → ℝ) →ₗ[ℝ] ℝ) :
   conv => rhs; rw [← id,map_sum]
   simp [dotProduct,mul_comm]
 
-theorem response_to_pencil (A B : Mat) (R : Response A B E) (z₀ : Fin n → ℝ)
-    (hz : Positive z₀) (hp : ∀ z, Positive z → 0 < (dMat A z).det)
-    (hh : 0 < (B * (dMat A z₀).adjugate).trace) (dim : finrank ℝ E = d) :
-    Nonempty (Admissible A B z₀ d) := by
+theorem solution_pencil {p h : (Fin n → ℝ) → ℝ} (R : Solution p h E) (z₀ : Fin n → ℝ)
+    (hz : Positive z₀) (hp : ∀ z, Positive z → p z ≠ 0)
+    (hh : 0 < h z₀ / p z₀) (dim : finrank ℝ E = d) :
+    Nonempty (Pencil p h z₀ d) := by
   obtain ⟨e,he⟩ := normalized_basis (R.N z₀) (R.pd _ hz) dim
   obtain ⟨b,hb⟩ := linear_coords (R.b.comp e.toLinearMap)
   let N := fun z => coord e (R.N z)
@@ -66,10 +66,10 @@ theorem response_to_pencil (A B : Mat) (R : Response A B E) (z₀ : Fin n → �
     rfl
   have bd : (vecMulVec b b).PosSemidef := by
     simpa using Matrix.posSemidef_vecMulVec_self_star b
-  refine ⟨⟨N,W,vecMulVec b b,fun z => (N z).det / (dMat A z).det,pd,ps,bd,slope,
-    ?_,hz,he,mul_pos (div_pos (pd z₀ hz).det_pos (hp z₀ hz)) hh⟩⟩
+  refine ⟨⟨N,W,vecMulVec b b,fun z => (N z).det / p z,pd,ps,bd,slope,
+    ?_,hz,he,by rw [div_mul_eq_mul_div,mul_div_assoc]; exact mul_pos (pd z₀ hz).det_pos hh⟩⟩
   intro z h t
-  apply transfer_det _ _ (e.symm (R.x z)) _ _ (hp z h).ne'
+  apply transfer_det _ _ (e.symm (R.x z)) _ _ (hp z h)
   · funext i
     let y : Fin d → ℝ := Pi.single i 1
     have eq := coord_eval e (R.N z) y (e.symm (R.x z))
@@ -78,6 +78,12 @@ theorem response_to_pencil (A B : Mat) (R : Response A B E) (z₀ : Fin n → �
     rw [← by'] at eq
     simpa [N,y] using eq
   · rw [hb,LinearMap.comp_apply,LinearEquiv.coe_toLinearMap,LinearEquiv.apply_symm_apply,R.val _ h]
+
+theorem response_to_pencil (A B : Mat) (R : Response A B E) (z₀ : Fin n → ℝ)
+    (hz : Positive z₀) (hp : ∀ z, Positive z → 0 < (dMat A z).det)
+    (hh : 0 < (B * (dMat A z₀).adjugate).trace) (dim : finrank ℝ E = d) :
+    Nonempty (Admissible A B z₀ d) := by
+  exact solution_pencil R z₀ hz (fun z h => (hp z h).ne') (div_pos hh (hp _ hz)) dim
 
 theorem sharp_pencil (A B : Mat) (ha : A.IsSymm) (hb : B.PosSemidef)
     (z₀ : Fin n → ℝ) (hz : Positive z₀)
@@ -89,6 +95,7 @@ theorem sharp_pencil (A B : Mat) (ha : A.IsSymm) (hb : B.PosSemidef)
   exact response_to_pencil A B X z₀ hz (fun z h => (pd z h).det_pos) hh (compression_dim R B hR)
 
 #print axioms transfer_det
+#print axioms solution_pencil
 #print axioms response_to_pencil
 #print axioms sharp_pencil
 theorem slice_minimum (A B : Mat) (ha : A.IsSymm)

@@ -24,9 +24,12 @@ private theorem row_det (M : ℝ → Mat) (i : Fin n)
   rw [val t, val 1]
   ring
 
-theorem diagonal_data (A B : Mat) :
-    Separate (fun z => (dMat A z).det) ∧
-    Separate (fun z => (B * (dMat A z).adjugate).trace) := by
+def AllLines (f : (Fin n → ℝ) → ℝ) : Prop :=
+  ∀ z i, ∃ p q : ℝ, ∀ t, f (Function.update z i t) = p + t*q
+
+theorem diagonal_lines (A B : Mat) :
+    AllLines (fun z => (dMat A z).det) ∧
+    AllLines (fun z => (B * (dMat A z).adjugate).trace) := by
   have fix (z : Fin n → ℝ) (i : Fin n) (t : ℝ) (j k : Fin n) (h : j ≠ i) :
       dMat A (Function.update z i t) j k = dMat A (Function.update z i 0) j k := by
     simp [dMat, diagonal_apply, h]
@@ -36,14 +39,14 @@ theorem diagonal_data (A B : Mat) :
     by_cases h : i = k <;> simp [dMat, h]
     ring
   constructor
-  · intro z _ i
+  · intro z i
     let M := fun t : ℝ => dMat A (Function.update z i t)
-    exact ⟨(M 0).det, (M 1).det - (M 0).det, fun t _ => row_det M i (fix z i) (aff z i) t⟩
-  · intro z _ i
+    exact ⟨(M 0).det, (M 1).det - (M 0).det, fun t => row_det M i (fix z i) (aff z i) t⟩
+  · intro z i
     let M := fun t : ℝ => dMat A (Function.update z i t)
     let h := fun t => (B * (M t).adjugate).trace
     refine ⟨h 0, h 1 - h 0, ?_⟩
-    intro t _
+    intro t
     have entry (j k : Fin n) :
         (M t).adjugate j k = (M 0).adjugate j k +
           t * ((M 1).adjugate j k - (M 0).adjugate j k) := by
@@ -66,6 +69,14 @@ theorem diagonal_data (A B : Mat) :
     intro b _
     rw [entry]
     ring
+theorem diagonal_data (A B : Mat) :
+    Separate (fun z => (dMat A z).det) ∧
+    Separate (fun z => (B * (dMat A z).adjugate).trace) := by
+  have sep (f : (Fin n → ℝ) → ℝ) (h : AllLines f) : Separate f := by
+    intro z _ i
+    obtain ⟨p,q,e⟩ := h z i
+    exact ⟨p,q,fun t _ => e t⟩
+  exact ⟨sep _ (diagonal_lines A B).1,sep _ (diagonal_lines A B).2⟩
 #print axioms diagonal_data
 variable {E : Type} [AddCommGroup E] [Module ℝ E]
 noncomputable def col (A : Mat) (i : Fin n) (z : Fin n → ℝ) :=

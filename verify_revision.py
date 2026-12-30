@@ -182,6 +182,39 @@ def verify_on_grid(variables, compressed, border, p, h, r):
     print(f"  Homogeneous polynomial identity verified on {count} simplex nodes.")
 
 
+def verify_partial_inversion(columns, factor, variables, x, compressed, border):
+    """Check both Schur identities and the polarized slopes across distinct slices."""
+    r, n = columns.shape
+    c = columns[:, r:]
+    b = factor * factor.T
+    lifted_b = sp.diag(b, sp.zeros(n-r))
+    data = []
+    for k in (1, 2, 4):
+        z = [sp.Rational(i + k + 1, i + 2) for i in range(n)]
+        values = dict(zip(variables, z))
+        m = x.subs(values)
+        xi = [-1 / t for t in z[r:]]
+        lift = sp.diag(*z[:r]).row_join(-c).col_join((-c.T).row_join(sp.diag(*xi)))
+        det = lift.det()
+        adj = det * lift.inv()
+        scale = sp.prod(xi)
+        assert det == scale * m.det()
+        assert sp.trace(lifted_b * adj) == scale * sp.trace(b * m.adjugate())
+        vectors = []
+        for i in range(n):
+            cleared = scale if i < r else scale / xi[i-r]
+            v = adj[:r, i] / cleared
+            assert v == m.adjugate() * columns[:, i]
+            vectors.append(v)
+        data.append((m.det() * compressed.subs(values).inv() * border, vectors))
+    for i, var in enumerate(variables):
+        slope = compressed.diff(var)
+        for a, v in data:
+            for a2, v2 in data:
+                assert (a.T * slope * a2)[0] == (v[i].T * b * v2[i])[0]
+    return len(data)**2 * n
+
+
 def verify_slice(columns, factor, variables, x, basis, compressed, border):
     """Compare compressed and repeated-block pencils on a fixed affine slice."""
     r, s = factor.shape
@@ -227,6 +260,7 @@ def verify_compression(columns, factor):
     compressed = basis.T * sp.kronecker_product(sp.eye(s), x) * basis
     border = basis.T * factor.vec()
     triples = verify_slice(columns, factor, variables, x, basis, compressed, border)
+    pairs = verify_partial_inversion(columns, factor, variables, x, compressed, border)
     if d >= 9:
         verify_on_grid(variables, compressed, border, p, h, r)
     else:
@@ -255,7 +289,8 @@ def verify_compression(columns, factor):
         block = sum((coefficients[i] for i in indices), sp.zeros(d))
         assert block.rank() == t * s - comb(j, 2)
     print(f"r={r}, s={s}, variables={len(variables)}, dimension={d}, "
-          f"multiplier degree={d-r}, subsets={1 << columns.cols}, slice triples={triples}")
+          f"multiplier degree={d-r}, subsets={1 << columns.cols}, slice triples={triples}, "
+          f"polarized slope checks={pairs}")
 
 
 def size_checks():

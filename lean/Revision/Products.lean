@@ -2,6 +2,8 @@ import Mathlib.Basic.Complex.Basic
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Basic.Complex.BigOperators
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
@@ -57,4 +59,39 @@ theorem stable_product (p h : I → ℂ) (hp : ∀ i, p i ≠ 0)
 #print axioms stable_ratio
 #print axioms product_ratio
 #print axioms stable_product
+
+-- Homogeneity permits scaling the ratio in one component by any positive
+-- factor. This recovers necessity without taking a boundary limit.
+theorem direct_sum_iff {X : I → Type} (x₀ : ∀ i, X i)
+    (p h : ∀ i, X i → ℂ) (hp : ∀ i y, p i y ≠ 0)
+    (scale : ∀ i y (t : ℝ), 0 < t → ∃ w, (h i w / p i w).im = t * (h i y / p i y).im) :
+    (∀ x : ∀ i, X i, UpperStable (∏ i, p i (x i))
+      (∑ i, h i (x i) * ∏ j ∈ Finset.univ.erase i, p j (x j))) ↔
+    (∀ i y, UpperStable (p i y) (h i y)) := by
+  constructor
+  · intro all i y
+    rw [stable_ratio (hp i y)]
+    by_contra! bad
+    let f := fun j => (h j (x₀ j) / p j (x₀ j)).im
+    let b := ∑ j ∈ Finset.univ.erase i, f j
+    let a := (h i y / p i y).im
+    have pos : 0 < (|b|+1) / a := div_pos (by positivity) bad
+    obtain ⟨w,hw⟩ := scale i y _ pos
+    rw [div_mul_cancel₀ _ bad.ne'] at hw
+    let x := Function.update x₀ i w
+    let g := fun j => (h j (x j) / p j (x j)).im
+    have le : (∑ j, g j) ≤ 0 := (product_ratio (fun j => p j (x j)) (fun j => h j (x j))
+      (fun j => hp j (x j))).mp (all x)
+    have erase : (∑ j ∈ Finset.univ.erase i, g j) = b := by
+      apply Finset.sum_congr rfl
+      intro j hj
+      simp [g,f,x,(Finset.mem_erase.mp hj).1]
+    have gi : g i = |b|+1 := by simpa [g,x] using hw
+    rw [← Finset.sum_erase_add _ g (Finset.mem_univ i),erase,gi] at le
+    linarith [neg_le_abs b]
+  · intro all x
+    exact stable_product (fun i => p i (x i)) (fun i => h i (x i))
+      (fun i => hp i _) (fun i => all i _)
+
+#print axioms direct_sum_iff
 end Revision

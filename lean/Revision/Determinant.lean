@@ -124,7 +124,7 @@ private theorem gram_rows (D : Sq) (hd : D.PosSemidef) :
   conv => lhs; rw [hr, ← mulVec_mulVec, dotProduct_mulVec, vecMul_transpose]
   rfl
 
-structure Admissible (A B : Matrix (Fin n) (Fin n) ℝ) (z₀ : Fin n → ℝ)
+structure Pencil (p h : (Fin n → ℝ) → ℝ) (z₀ : Fin n → ℝ)
     (d : ℕ) where
   N : (Fin n → ℝ) → Matrix (Fin d) (Fin d) ℝ
   W : Fin n → Matrix (Fin d) (Fin d) ℝ
@@ -136,14 +136,14 @@ structure Admissible (A B : Matrix (Fin n) (Fin n) ℝ) (z₀ : Fin n → ℝ)
   slope : ∀ z, Positive z → ∀ i (t : ℝ),
     N (Function.update z i t) = N (Function.update z i 0) + t • W i
   det : ∀ z, Positive z → ∀ t : ℝ, (N z + t • D).det =
-    q z * ((dMat A z).det + t*(B * (dMat A z).adjugate).trace)
+    q z * (p z + t*h z)
   hz : Positive z₀
   norm : N z₀ = 1
-  pos : 0 < q z₀ * (B * (dMat A z₀).adjugate).trace
+  pos : 0 < q z₀ * h z₀
 
-theorem Admissible.response {A B : Matrix (Fin n) (Fin n) ℝ} {z₀ : Fin n → ℝ}
-    (P : Admissible A B z₀ d) :
-    ∃ R : Response A B (Fin d → ℝ),
+theorem Pencil.response {p h : (Fin n → ℝ) → ℝ} {z₀ : Fin n → ℝ}
+    (P : Pencil p h z₀ d) :
+    ∃ R : Solution p h (Fin d → ℝ),
       (∀ z, R.N z = Matrix.toBilin' (P.N z)) ∧
       (∀ v w, v ⬝ᵥ P.D *ᵥ w = R.b v * R.b w) := by
   obtain ⟨N,W,D,q,pd,hw,hd,slope,det,hz,norm,pos⟩ := P
@@ -162,8 +162,8 @@ theorem Admissible.response {A B : Matrix (Fin n) (Fin n) ℝ} {z₀ : Fin n →
     { toFun := fun v => b ⬝ᵥ v
       map_add' := fun _ _ => dotProduct_add _ _ _
       map_smul' := fun _ _ => dotProduct_smul _ _ _ }
-  let x := fun z => (dMat A z).det • ((N z)⁻¹ *ᵥ b)
-  let R : Response A B (Fin d → ℝ) := Response.mk (fun z => Matrix.toBilin' (N z))
+  let x := fun z => p z • ((N z)⁻¹ *ᵥ b)
+  let R : Solution p h (Fin d → ℝ) := Solution.mk (fun z => Matrix.toBilin' (N z))
     (fun i => Matrix.toBilin' (W i))
     (fun z h i t => by rw [slope z h, map_add, map_smul])
     (fun i => gram_rows _ (hw i)) l x (fun z h => definite_form _ (pd z h))
@@ -181,6 +181,9 @@ theorem Admissible.response {A B : Matrix (Fin n) (Fin n) ℝ} {z₀ : Fin n →
   rw [vecMulVec_mulVec, op_smul_eq_smul, dotProduct_smul, smul_eq_mul,
     dotProduct_comm v b, mul_comm]
   rfl
+
+abbrev Admissible (A B : Matrix (Fin n) (Fin n) ℝ) :=
+  Pencil (fun z => (dMat A z).det) (fun z => (B * (dMat A z).adjugate).trace)
 
 -- Normalized diagonal slice. The multiplier is an arbitrary function of
 -- the old variables, with no degree or sign assumption.
@@ -222,6 +225,7 @@ theorem determinant_embedding {d' : ℕ} {A B : Matrix (Fin n) (Fin n) ℝ}
   · intro v w
     rw [bR,bS,lin,lin]
 
+#print axioms Pencil.response
 #print axioms determinant_lower
 #print axioms determinant_embedding
 end Revision
